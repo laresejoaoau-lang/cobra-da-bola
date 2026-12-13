@@ -53,3 +53,9 @@ Testes executados no ambiente: compilação Python, sintaxe JavaScript via Node,
 - A troca entre amigos e bots e o retorno à seleção de modalidades não redefinem o formato escolhido.
 - O formulário informa quantos bots e participantes serão criados no torneio original.
 - A configuração inicial é 1x1, mas os seis formatos continuam disponíveis.
+
+
+## V9.2 — correção do duelo de equipes
+- Ambas as equipes aparecem completas durante a fase de duelos, inclusive no celular. Os participantes ativos, quem está respondendo e quem passou recebem identificação.
+- Se os dois duelistas votarem em Passar, uma nova pergunta é sorteada para a mesma dupla após a exibição da resposta, sem pontuar nem consumir a vez. Acertos, erros e esgotamento do tempo sem buzzer conservam a rotação anterior.
+- Para atualizar a V9.1, substitua `server.py` e `index.html` no repositório.

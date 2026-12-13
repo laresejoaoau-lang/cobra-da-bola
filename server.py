@@ -69,6 +69,8 @@ def reveal(r,notice,next_step=None,result='pass'):
 
 def advance(r):
  p=r['pending']; r['pending']=None
+ # A unanimous pass consumes the question, not the team's duel slot.
+ if p=='team_retry' and r['phase']=='team':r['team_turn']-=1
  if p=='solo_done':
   r['phase']='done';r['status']='done';r['deadline']=0;r['champion']=r['host'];return
  if p=='teamwon':
@@ -113,7 +115,9 @@ def vote_pass(r,p,round_id,step):
  if r['status']!='buzz' or round_id!=r['round'] or p not in r['active'] or p in r['passed']:
   raise ValueError('Não é possível passar esta pergunta.')
  r['passed'].append(p)
- if all(x in r['passed'] for x in r['active']):reveal(r,'Os dois duelistas passaram. Nenhum ponto.')
+ if all(x in r['passed'] for x in r['active']):
+  if r['phase']=='team':reveal(r,'Os dois duelistas passaram. Nenhum ponto. A mesma dupla receberá outra pergunta.',next_step='team_retry')
+  else:reveal(r,'Os dois duelistas passaram. Nenhum ponto.')
 
 def fail(r,msg):
  wrong=r['holder']
