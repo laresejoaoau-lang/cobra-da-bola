@@ -48,3 +48,8 @@ Banco: 2.170 perguntas (2.150 da V7 + 20 desafios especiais) e 150 carreiras. No
 ## Testes e limites
 
 Testes executados no ambiente: compilação Python, sintaxe JavaScript via Node, progressão lógica dos seis formatos antigos e seis modalidades adicionais (incluindo maratona multi e solo), contestação com correção de placar, ajudas, e HTTP local com duas sessões, criação/entrada/saída, perfil, listagem pública e admin. Não foi realizada validação visual em navegador, narração/PWA em aparelhos reais ou simulação de latência Brasil–Austrália; não foi publicado no Render. A versão é uma prévia ampla para testes, não uma plataforma de competição pronta para escala. Recomendamos manter repositório privado, não compartilhar chaves, usar HTTPS e não usar o ranking para prêmios de valor real. Banco e perfis são pessoais da instância; proteja o disco e faça backups. Sem garantias de disponibilidade/antiabuso de nível de produção.
+
+### V9.1 — Correção de formatos contra bots
+- A troca entre amigos e bots e o retorno à seleção de modalidades não redefinem o formato escolhido.
+- O formulário informa quantos bots e participantes serão criados no torneio original.
+- A configuração inicial é 1x1, mas os seis formatos continuam disponíveis.
