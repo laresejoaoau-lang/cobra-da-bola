@@ -1,1 +1,2 @@
+// Cobra da Bola V10 — always network-first, no stale application cache.
 self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.mode==='navigate')e.respondWith(fetch(e.request).catch(()=>new Response('Cobra da Bola precisa de conexão com o servidor. Tente novamente.',{headers:{'Content-Type':'text/plain; charset=utf-8'}})))});

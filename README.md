@@ -1,3 +1,35 @@
+# Atualização V10.1
+
+Veja `README-V10.1.md` para contagens atuais, importador, fontes, instruções de atualização e limitações. O histórico abaixo descreve a V10 original.
+
+# Cobra da Bola — Arena V10 (versão de testes)
+
+## Atualização do GitHub e Render
+Extraia o ZIP e envie **todos os arquivos** para a raiz do mesmo repositório. Não envie o ZIP, banco de dados, nem chaves privadas. No Render mantenha `python server.py` como Start Command. Não há novas dependências externas. Após o deploy, recarregue a página. As salas atuais são mantidas em memória e serão encerradas durante um reinício.
+
+## V10
+- Preserva a V9.3: confrontos fixos, rotação após acerto/erro, passe unânime com a mesma dupla, revelação progressiva e congelamento do texto.
+- Configurações opcionais recolhidas: escalação secreta, jogadores prontos, duas pontuações, dificuldade progressiva, limite de passes, três perguntas por dupla, categoria por dupla, virada, desafio do capitão, sem pressa e carreira reversa. A escalação secreta é exclusiva do torneio multiplayer de equipes. A opção de virada escolhe a categoria da pergunta seguinte, não da pergunta atual.
+- Preparação no lobby: nome/cor da equipe, teste de buzzer, tela cheia, prontidão e escalações. Predefinições são guardadas no dispositivo. No passe do duelo o jogador que votou fica aguardando a ação do rival.
+- Treinamento: 10 rodadas, categorias, revisão de erros e pontos fracos com perfil, carreiras, reação e antecipação. Sem ELO; sem histórico, usa perguntas da categoria. Treino de antecipação mantém o texto parcial congelado.
+- Lista infinita: dois adversários, alternando respostas válidas e diferentes, primeiro a dois pontos (quatro temas iniciais). Quem repete, passa ou erra perde a lista. Se todos os itens forem citados, quem citar o último ganha. Fontes: FIFA, UEFA e France Football (em `lists.json`).
+- Campeonato: com seis ou mais participantes, dois grupos, cinco perguntas por grupo; os dois melhores de cada grupo avançam para semifinais cruzadas e final. Empates na classificação usam a ordem sorteada inicial.
+- Relatório de partida: acertos, erros, pontos, passes, reação, combo, premiações. Os relatórios são da sala atual. O histórico de perfis continua usando SQLite. Estatísticas do treino não alteram ELO. As novas estimativas de dificuldade excluem passes e respostas antecipadas, com 30 tentativas completas antes da recalibração.
+- Bots: decisões probabilísticas em intervalos, com personalidade, categoria e fração revelada; não são um modelo semântico de conhecimento. O equilíbrio necessita de partidas reais. Trilha sintetizada opcional (desligada por padrão), volume separado do narrador/efeitos/trilha, vibração e tela cheia quando suportadas.
+- WebSocket de leitura para estados da sala; ações continuam via HTTP. Se o WebSocket falhar, o navegador retorna a consultas HTTP. IDs de solicitações evitam repetição de ações já aceitas no mesmo jogo. O servidor revoga a sessão na saída. Conexões SQLite fechadas automaticamente. `test_v10.py` contém testes de regressão.
+- Banco: 2.313 perguntas (2.170 antigas + 143 de transferências derivadas das trajetórias cadastradas), 150 carreiras e quatro listas separadas. Não há perguntas com texto exatamente repetido após normalização. As 143 novas têm explicações e referência interna à base de carreiras, NÃO são auditoria externa. A distribuição exata dos 2.000 itens originais foi mantida; a ampliação altera a distribuição agregada e o total da categoria transferências.
+
+## Limitações e próximos itens
+- Narrador continua usando voz pt-BR do navegador: não há narrador neural, áudio pré-gerado nem alinhamento palavra a palavra profissional. Não foi feita integração com serviço pago. Trilha é sintetizada, não gravação de estádio.
+- A meta de 10.000 perguntas e 1.000 carreiras e os acervos de escudos, uniformes, escalações, conexões e narrações não foram atingidos. Não foi feita auditoria factual ou de duplicidade semântica completa. Só quatro listas de demonstração.
+- Não inclui espectador com vaga separada, QR Code, escudo personalizável, ping individual distribuído, adição manual de bots por vaga, modo broadcast, recuperação de sala após reinício ou ambiente de staging criado. Sem compensação de latência e sem proteção antitrapaça competitiva completa.
+- `COBRA_ADMIN_KEY` permanece igual. `COBRA_DB` pode apontar para um disco persistente montado (por exemplo, `/var/data/arena.sqlite3`). No plano sem disco persistente, SQLite pode ser perdido ao reiniciar. Não há migração para banco externo nesta versão. Não foi feito deploy no Render do usuário.
+- Testes locais: `python -m unittest -v test_v10.py` (9 testes: formatos clássicos, dupla fixa/passes, escalação secreta, pontuação dupla, treino, lista, grupos, carreira reversa, pontuação por erro). Testes HTTP e WebSocket reais locais passaram para criação, conexão, ação repetida e saída. Chromium com ponte HTTP confirmou a home, 5x5 e treino de antecipação; o ambiente bloqueou navegação direta. Não foram testadas todas as combinações opcionais, a voz real, nem jogadores em redes distintas.
+
+---
+
+## Documentação histórica da V9 (referência)
+
 # Cobra da Bola — Arena V9
 
 ## Novidades da V9
@@ -59,3 +91,10 @@ Testes executados no ambiente: compilação Python, sintaxe JavaScript via Node,
 - Ambas as equipes aparecem completas durante a fase de duelos, inclusive no celular. Os participantes ativos, quem está respondendo e quem passou recebem identificação.
 - Se os dois duelistas votarem em Passar, uma nova pergunta é sorteada para a mesma dupla após a exibição da resposta, sem pontuar nem consumir a vez. Acertos, erros e esgotamento do tempo sem buzzer conservam a rotação anterior.
 - Para atualizar a V9.1, substitua `server.py` e `index.html` no repositório.
+
+
+## V9.3 — adversários fixos
+- O sorteio inicial define os confrontos por posição nas duas equipes. A mesma sequência de duplas se repete durante toda a fase de equipes, nos formatos 2x2, 3x3, 4x4 e 5x5, com humanos e bots.
+- Passe unânime mantém a dupla e o placar; acerto, erro ou esgotamento do tempo de buzzer sem resposta avançam para a próxima dupla.
+- Quando a substituição por bot está habilitada, ele assume a posição do jogador que saiu, mantendo o adversário daquela vaga. Uma nova partida pode sortear outras duplas.
+- Para atualizar a V9.2, basta substituir `server.py`.

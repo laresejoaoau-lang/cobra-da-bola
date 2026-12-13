@@ -2,8 +2,12 @@
 import sqlite3, os, json, secrets, hashlib, time, math, datetime
 from pathlib import Path
 P=Path(os.getenv('COBRA_DB',str(Path(__file__).parent/'arena.sqlite3')));P.parent.mkdir(parents=True,exist_ok=True)
+class ClosingConnection(sqlite3.Connection):
+ def __exit__(self,*args):
+  try:return super().__exit__(*args)
+  finally:self.close()
 def db():
- c=sqlite3.connect(P,timeout=10);c.row_factory=sqlite3.Row;return c
+ c=sqlite3.connect(P,timeout=10,factory=ClosingConnection);c.row_factory=sqlite3.Row;return c
 with db() as c:
  c.executescript('''CREATE TABLE IF NOT EXISTS profiles(id TEXT PRIMARY KEY, name TEXT, token TEXT UNIQUE, xp INTEGER DEFAULT 0, elo INTEGER DEFAULT 1000, games INTEGER DEFAULT 0, wins INTEGER DEFAULT 0, best INTEGER DEFAULT 0); CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, profile TEXT, qid TEXT, category TEXT, result TEXT, reaction REAL, created REAL); CREATE INDEX IF NOT EXISTS ev_q ON events(qid); CREATE INDEX IF NOT EXISTS ev_p ON events(profile); CREATE TABLE IF NOT EXISTS reports(id INTEGER PRIMARY KEY, qid TEXT, question TEXT, answer TEXT, reason TEXT, created REAL, status TEXT DEFAULT 'open'); CREATE TABLE IF NOT EXISTS edits(qid TEXT PRIMARY KEY, payload TEXT); CREATE TABLE IF NOT EXISTS daily(day TEXT, profile TEXT, score INTEGER, elapsed REAL, PRIMARY KEY(day,profile)); CREATE TABLE IF NOT EXISTS season_rating(season TEXT, profile TEXT, elo INTEGER DEFAULT 1000, PRIMARY KEY(season,profile)); CREATE TABLE IF NOT EXISTS matches(id INTEGER PRIMARY KEY, profile TEXT, mode TEXT, result TEXT, created REAL);''')
 def digest(s):return hashlib.sha256(s.encode()).hexdigest()

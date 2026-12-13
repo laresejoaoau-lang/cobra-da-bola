@@ -53,7 +53,9 @@ def buzz(r,p,seen=None):
 def new_question(r):
  r['round']+=1; phase=r['phase']
  if phase=='team':
-  n=r['size']; a,b=r['teams']; i=r['team_turn']; r['active']=[a[i%n],b[(i//n+i%n)%n]]; r['team_turn']+=1
+  # Team order is shuffled once at start; matching slots are fixed opponents.
+  # Both teams cycle through the same slot, including after a full rotation.
+  a,b=r['teams']; i=r['team_turn'] % r['size']; r['active']=[a[i],b[i]]; r['team_turn']+=1
  elif phase=='career': r['active']=[p for p in r['winners'] if p not in r['qualified']]
  elif phase=='semi': r['active']=r['bracket'][r['semi_index']][:]
  elif phase=='final': r['active']=r['finalists'][:]
@@ -242,7 +244,9 @@ def cleanup_loop():
   time.sleep(.15)
   with LOCK:
    sweep()
-   for r in list(ROOMS.values()):tick(r);bot_tick(r)
+   for r in list(ROOMS.values()):
+    try:tick(r);bot_tick(r)
+    except Exception as exc:print(f"Erro sala {r['code']}: {type(exc).__name__}: {exc}",flush=True)
 
 def fill_bots(r):
  labels=['Zico','Romário','Rivaldo','Sócrates','Bebeto','Raí','Dunga','Juninho','Cafu','Tostão']
@@ -340,6 +344,8 @@ class Handler(BaseHTTPRequestHandler):
      self.send_json({'left':True});return
     if not r or p not in r['players']:raise ValueError('Sessão inválida.')
     r['players'][p]['last_seen']=now();r['players'][p].pop('disconnect_at',None);tick(r);bot_tick(r)
+    rid=d.get('request_id');history=r.setdefault('seen_actions',{}).setdefault(p,[])
+    if isinstance(rid,str) and rid in history:self.send_json({'state':output(r,p)});return
     if arena_extra.action(r,p,d):pass
     elif act=='solo_stop':
      if r['phase']!='solo' or p!=r['host'] or r['status'] not in ('ready','buzz'):raise ValueError('Ação indisponível.')
@@ -375,9 +381,15 @@ class Handler(BaseHTTPRequestHandler):
      reset_lobby(r)
      if r['mode'] in ('solo','bots'):start(r)
     else:raise ValueError('Ação inválida.')
+    if isinstance(rid,str) and len(rid)<=80:
+     history.append(rid);del history[:-100]
     self.send_json({'state':output(r,p)})
   except (ValueError,TypeError,KeyError,AttributeError,IndexError) as e:self.send_json({'error':str(e)},400)
 import arena_extra
 arena_extra.install(globals())
+import arena_v10
+arena_v10.install(globals())
+import arena_transport
+arena_transport.install(globals())
 if __name__=='__main__':
  threading.Thread(target=cleanup_loop,daemon=True).start();port=int(os.environ.get('PORT','8080'));print(f'Cobra da Bola: http://localhost:{port}',flush=True);ThreadingHTTPServer(('0.0.0.0',port),Handler).serve_forever()

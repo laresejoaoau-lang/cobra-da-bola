@@ -1,0 +1,668 @@
+[
+ {
+  "question": "Cite seleções campeãs da Copa do Mundo masculina até 2022.",
+  "category": "copa",
+  "source": "https://www.fifa.com/pt/tournaments/mens/worldcup/articles/maiores-campeoes-copa-do-mundo",
+  "answers": [
+   [
+    "Brasil",
+    "Brazil"
+   ],
+   [
+    "Alemanha",
+    "Alemanha Ocidental",
+    "Germany"
+   ],
+   [
+    "Itália",
+    "Italia"
+   ],
+   [
+    "Argentina"
+   ],
+   [
+    "Uruguai",
+    "Uruguay"
+   ],
+   [
+    "França",
+    "France"
+   ],
+   [
+    "Inglaterra",
+    "England"
+   ],
+   [
+    "Espanha",
+    "Spain"
+   ]
+  ]
+ },
+ {
+  "question": "Cite clubes campeões da Copa dos Campeões ou da Champions League masculina até 2024.",
+  "category": "champions",
+  "source": "https://www.uefa.com/uefachampionsleague/news/0275-1541637ad1db-88aeeefefefd-1000--all-time-european-cup-honours-board/",
+  "answers": [
+   [
+    "Real Madrid"
+   ],
+   [
+    "Milan",
+    "AC Milan"
+   ],
+   [
+    "Bayern de Munique",
+    "Bayern",
+    "Bayern Munich"
+   ],
+   [
+    "Liverpool"
+   ],
+   [
+    "Barcelona",
+    "Barça"
+   ],
+   [
+    "Ajax"
+   ],
+   [
+    "Manchester United",
+    "Man United"
+   ],
+   [
+    "Inter de Milão",
+    "Internazionale",
+    "Inter Milan"
+   ],
+   [
+    "Juventus"
+   ],
+   [
+    "Benfica"
+   ],
+   [
+    "Chelsea"
+   ],
+   [
+    "Nottingham Forest"
+   ],
+   [
+    "Porto",
+    "FC Porto"
+   ],
+   [
+    "Celtic"
+   ],
+   [
+    "Hamburgo",
+    "Hamburg",
+    "HSV"
+   ],
+   [
+    "Steaua Bucareste",
+    "Steaua"
+   ],
+   [
+    "Olympique de Marselha",
+    "Marseille",
+    "Marselha"
+   ],
+   [
+    "Borussia Dortmund",
+    "Dortmund"
+   ],
+   [
+    "Feyenoord"
+   ],
+   [
+    "Aston Villa"
+   ],
+   [
+    "PSV",
+    "PSV Eindhoven"
+   ],
+   [
+    "Estrela Vermelha",
+    "Red Star Belgrade",
+    "Crvena Zvezda"
+   ],
+   [
+    "Manchester City",
+    "Man City"
+   ]
+  ]
+ },
+ {
+  "question": "Cite brasileiros vencedores da Bola de Ouro masculina da France Football de 1997 a 2024 (excluindo prêmios honorários).",
+  "category": "idolos",
+  "source": "https://www.francefootball.fr/ballon-d-or/palmares/",
+  "answers": [
+   [
+    "Ronaldo",
+    "Ronaldo Fenômeno",
+    "R9"
+   ],
+   [
+    "Rivaldo"
+   ],
+   [
+    "Ronaldinho",
+    "Ronaldinho Gaúcho"
+   ],
+   [
+    "Kaká",
+    "Kaka"
+   ]
+  ]
+ },
+ {
+  "question": "Cite campeões da Champions League masculina da Inglaterra até 2024.",
+  "category": "champions",
+  "source": "https://www.uefa.com/uefachampionsleague/news/0275-1541637ad1db-88aeeefefefd-1000--all-time-european-cup-honours-board/",
+  "answers": [
+   [
+    "Liverpool"
+   ],
+   [
+    "Manchester United",
+    "Man United"
+   ],
+   [
+    "Nottingham Forest"
+   ],
+   [
+    "Aston Villa"
+   ],
+   [
+    "Chelsea"
+   ],
+   [
+    "Manchester City",
+    "Man City"
+   ]
+  ]
+ },
+ {
+  "question": "Cite seleções campeãs da Copa do Mundo masculina de 1990 a 2022.",
+  "category": "copa",
+  "source": "https://www.rsssf.org/tablesw/worldcup.html",
+  "answers": [
+   [
+    "Alemanha"
+   ],
+   [
+    "Brasil"
+   ],
+   [
+    "França"
+   ],
+   [
+    "Itália"
+   ],
+   [
+    "Espanha"
+   ],
+   [
+    "Argentina"
+   ]
+  ],
+  "verification": "editorial: referência temática, não auditada individualmente",
+  "reference_date": "até a edição indicada"
+ },
+ {
+  "question": "Cite seleções sul-americanas campeãs da Copa do Mundo masculina até 2022.",
+  "category": "copa",
+  "source": "https://www.rsssf.org/tablesw/worldcup.html",
+  "answers": [
+   [
+    "Uruguai"
+   ],
+   [
+    "Brasil"
+   ],
+   [
+    "Argentina"
+   ]
+  ],
+  "verification": "editorial: referência temática, não auditada individualmente",
+  "reference_date": "até a edição indicada"
+ },
+ {
+  "question": "Cite seleções europeias campeãs da Copa do Mundo masculina até 2022.",
+  "category": "copa",
+  "source": "https://www.rsssf.org/tablesw/worldcup.html",
+  "answers": [
+   [
+    "Itália"
+   ],
+   [
+    "Alemanha"
+   ],
+   [
+    "Inglaterra"
+   ],
+   [
+    "França"
+   ],
+   [
+    "Espanha"
+   ]
+  ],
+  "verification": "editorial: referência temática, não auditada individualmente",
+  "reference_date": "até a edição indicada"
+ },
+ {
+  "question": "Cite seleções que disputaram as semifinais da Copa do Mundo masculina de 2022.",
+  "category": "copa",
+  "source": "https://www.rsssf.org/tablesw/worldcup.html",
+  "answers": [
+   [
+    "Argentina"
+   ],
+   [
+    "Croácia"
+   ],
+   [
+    "França"
+   ],
+   [
+    "Marrocos"
+   ]
+  ],
+  "verification": "editorial: referência temática, não auditada individualmente",
+  "reference_date": "até a edição indicada"
+ },
+ {
+  "question": "Cite seleções que disputaram as semifinais da Copa do Mundo masculina de 2018.",
+  "category": "copa",
+  "source": "https://www.rsssf.org/tablesw/worldcup.html",
+  "answers": [
+   [
+    "França"
+   ],
+   [
+    "Bélgica"
+   ],
+   [
+    "Croácia"
+   ],
+   [
+    "Inglaterra"
+   ]
+  ],
+  "verification": "editorial: referência temática, não auditada individualmente",
+  "reference_date": "até a edição indicada"
+ },
+ {
+  "question": "Cite seleções que disputaram as semifinais da Copa do Mundo masculina de 2014.",
+  "category": "copa",
+  "source": "https://www.rsssf.org/tablesw/worldcup.html",
+  "answers": [
+   [
+    "Brasil"
+   ],
+   [
+    "Alemanha"
+   ],
+   [
+    "Argentina"
+   ],
+   [
+    "Países Baixos",
+    "Holanda"
+   ]
+  ],
+  "verification": "editorial: referência temática, não auditada individualmente",
+  "reference_date": "até a edição indicada"
+ },
+ {
+  "question": "Cite seleções que disputaram as semifinais da Copa do Mundo masculina de 2010.",
+  "category": "copa",
+  "source": "https://www.rsssf.org/tablesw/worldcup.html",
+  "answers": [
+   [
+    "Uruguai"
+   ],
+   [
+    "Países Baixos",
+    "Holanda"
+   ],
+   [
+    "Alemanha"
+   ],
+   [
+    "Espanha"
+   ]
+  ],
+  "verification": "editorial: referência temática, não auditada individualmente",
+  "reference_date": "até a edição indicada"
+ },
+ {
+  "question": "Cite seleções que disputaram as semifinais da Copa do Mundo masculina de 2006.",
+  "category": "copa",
+  "source": "https://www.rsssf.org/tablesw/worldcup.html",
+  "answers": [
+   [
+    "Alemanha"
+   ],
+   [
+    "Itália"
+   ],
+   [
+    "Portugal"
+   ],
+   [
+    "França"
+   ]
+  ],
+  "verification": "editorial: referência temática, não auditada individualmente",
+  "reference_date": "até a edição indicada"
+ },
+ {
+  "question": "Cite seleções que disputaram as semifinais da Copa do Mundo masculina de 2002.",
+  "category": "copa",
+  "source": "https://www.rsssf.org/tablesw/worldcup.html",
+  "answers": [
+   [
+    "Brasil"
+   ],
+   [
+    "Turquia"
+   ],
+   [
+    "Alemanha"
+   ],
+   [
+    "Coreia do Sul"
+   ]
+  ],
+  "verification": "editorial: referência temática, não auditada individualmente",
+  "reference_date": "até a edição indicada"
+ },
+ {
+  "question": "Cite seleções que disputaram as semifinais da Copa do Mundo masculina de 1998.",
+  "category": "copa",
+  "source": "https://www.rsssf.org/tablesw/worldcup.html",
+  "answers": [
+   [
+    "Brasil"
+   ],
+   [
+    "Países Baixos",
+    "Holanda"
+   ],
+   [
+    "França"
+   ],
+   [
+    "Croácia"
+   ]
+  ],
+  "verification": "editorial: referência temática, não auditada individualmente",
+  "reference_date": "até a edição indicada"
+ },
+ {
+  "question": "Cite seleções que disputaram as semifinais da Copa do Mundo masculina de 1994.",
+  "category": "copa",
+  "source": "https://www.rsssf.org/tablesw/worldcup.html",
+  "answers": [
+   [
+    "Brasil"
+   ],
+   [
+    "Suécia"
+   ],
+   [
+    "Itália"
+   ],
+   [
+    "Bulgária"
+   ]
+  ],
+  "verification": "editorial: referência temática, não auditada individualmente",
+  "reference_date": "até a edição indicada"
+ },
+ {
+  "question": "Cite seleções que disputaram as semifinais da Copa do Mundo masculina de 1990.",
+  "category": "copa",
+  "source": "https://www.rsssf.org/tablesw/worldcup.html",
+  "answers": [
+   [
+    "Argentina"
+   ],
+   [
+    "Itália"
+   ],
+   [
+    "Alemanha Ocidental",
+    "Alemanha"
+   ],
+   [
+    "Inglaterra"
+   ]
+  ],
+  "verification": "editorial: referência temática, não auditada individualmente",
+  "reference_date": "até a edição indicada"
+ },
+ {
+  "question": "Cite clubes italianos campeões da Copa dos Campeões ou da Champions masculina até 2024.",
+  "category": "champions",
+  "source": "https://www.uefa.com/uefachampionsleague/",
+  "answers": [
+   [
+    "Milan",
+    "AC Milan"
+   ],
+   [
+    "Inter de Milão",
+    "Internazionale"
+   ],
+   [
+    "Juventus"
+   ]
+  ],
+  "verification": "editorial: referência temática, não auditada individualmente",
+  "reference_date": "até a edição indicada"
+ },
+ {
+  "question": "Cite clubes alemães campeões da Copa dos Campeões ou da Champions masculina até 2024.",
+  "category": "champions",
+  "source": "https://www.uefa.com/uefachampionsleague/",
+  "answers": [
+   [
+    "Bayern de Munique",
+    "Bayern"
+   ],
+   [
+    "Hamburgo",
+    "Hamburg"
+   ],
+   [
+    "Borussia Dortmund",
+    "Dortmund"
+   ]
+  ],
+  "verification": "editorial: referência temática, não auditada individualmente",
+  "reference_date": "até a edição indicada"
+ },
+ {
+  "question": "Cite clubes neerlandeses campeões da Copa dos Campeões ou da Champions masculina até 2024.",
+  "category": "champions",
+  "source": "https://www.uefa.com/uefachampionsleague/",
+  "answers": [
+   [
+    "Feyenoord"
+   ],
+   [
+    "Ajax"
+   ],
+   [
+    "PSV",
+    "PSV Eindhoven"
+   ]
+  ],
+  "verification": "editorial: referência temática, não auditada individualmente",
+  "reference_date": "até a edição indicada"
+ },
+ {
+  "question": "Cite clubes argentinos campeões da Libertadores masculina até 2024.",
+  "category": "libertadores",
+  "source": "https://www.rsssf.org/sacups/copalib.html",
+  "answers": [
+   [
+    "Independiente"
+   ],
+   [
+    "Boca Juniors",
+    "Boca"
+   ],
+   [
+    "River Plate",
+    "River"
+   ],
+   [
+    "Estudiantes"
+   ],
+   [
+    "Racing"
+   ],
+   [
+    "Argentinos Juniors"
+   ],
+   [
+    "Vélez Sarsfield",
+    "Velez"
+   ],
+   [
+    "San Lorenzo"
+   ]
+  ],
+  "verification": "editorial: referência temática, não auditada individualmente",
+  "reference_date": "até a edição indicada"
+ },
+ {
+  "question": "Cite clubes brasileiros campeões da Libertadores masculina até 2024.",
+  "category": "libertadores",
+  "source": "https://www.rsssf.org/sacups/copalib.html",
+  "answers": [
+   [
+    "Santos"
+   ],
+   [
+    "Cruzeiro"
+   ],
+   [
+    "Flamengo"
+   ],
+   [
+    "Grêmio",
+    "Gremio"
+   ],
+   [
+    "São Paulo",
+    "Sao Paulo"
+   ],
+   [
+    "Palmeiras"
+   ],
+   [
+    "Vasco da Gama",
+    "Vasco"
+   ],
+   [
+    "Internacional",
+    "Inter"
+   ],
+   [
+    "Corinthians"
+   ],
+   [
+    "Atlético Mineiro",
+    "Atletico MG"
+   ],
+   [
+    "Fluminense"
+   ],
+   [
+    "Botafogo"
+   ]
+  ],
+  "verification": "editorial: referência temática, não auditada individualmente",
+  "reference_date": "até a edição indicada"
+ },
+ {
+  "question": "Cite seleções campeãs da Eurocopa masculina até 2024.",
+  "category": "selecoes",
+  "source": "https://www.rsssf.org/",
+  "answers": [
+   [
+    "Alemanha",
+    "Alemanha Ocidental"
+   ],
+   [
+    "Espanha"
+   ],
+   [
+    "Itália"
+   ],
+   [
+    "França"
+   ],
+   [
+    "União Soviética",
+    "URSS"
+   ],
+   [
+    "Tchecoslováquia"
+   ],
+   [
+    "Portugal"
+   ],
+   [
+    "Países Baixos",
+    "Holanda"
+   ],
+   [
+    "Dinamarca"
+   ],
+   [
+    "Grécia"
+   ]
+  ],
+  "verification": "editorial: referência temática, não auditada individualmente",
+  "reference_date": "até a edição indicada"
+ },
+ {
+  "question": "Cite seleções sul-americanas campeãs da Copa América masculina até 2024.",
+  "category": "selecoes",
+  "source": "https://www.rsssf.org/",
+  "answers": [
+   [
+    "Argentina"
+   ],
+   [
+    "Uruguai"
+   ],
+   [
+    "Brasil"
+   ],
+   [
+    "Paraguai"
+   ],
+   [
+    "Chile"
+   ],
+   [
+    "Peru"
+   ],
+   [
+    "Colômbia"
+   ],
+   [
+    "Bolívia"
+   ]
+  ],
+  "verification": "editorial: referência temática, não auditada individualmente",
+  "reference_date": "até a edição indicada"
+ }
+]
