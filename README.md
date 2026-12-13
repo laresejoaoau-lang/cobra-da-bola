@@ -10,6 +10,13 @@ Projeto independente, inspirado no formato descrito pelo usuário. Não é um pr
 
 Na mesma rede Wi-Fi, os amigos acessam `http://IP-DO-COMPUTADOR:8080` (libere o acesso do Python no firewall se necessário). Para amigos fora da rede, hospede o servidor em uma plataforma que execute Python continuamente e abra a URL pública; o projeto ainda não está hospedado. O servidor aceita a variável de ambiente PORT. Não exponha o servidor de desenvolvimento diretamente à internet sem um proxy HTTPS e controles de segurança.
 
+## Novos formatos (V3)
+
+- 1x1: dois jogadores, final direta até a pontuação configurada (10 por padrão).
+- Individual de 3: todos disputam a fase de carreira; os dois primeiros classificados disputam a final.
+- Os modos de equipes 2x2 a 5x5 continuam disponíveis.
+- Para atualizar no Render, substitua os arquivos na raiz do repositório GitHub e faça commit. Se Auto-Deploy estiver desativado, use Manual Deploy → Deploy latest commit. Salas em andamento serão perdidas na reinicialização.
+
 ## Regras
 - Duas equipes de 2–5 jogadores; anfitrião inicia quando as vagas estiverem completas. Todos participam, inclusive o anfitrião.
 - Duelo por pergunta, com alternância de participantes. Buzzer por ordem de recebimento no servidor; o adversário responde se o primeiro errar ou estourar o tempo.

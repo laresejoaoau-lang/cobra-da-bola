@@ -99,22 +99,36 @@ def award(r,p):
   if r['duel_score'][p]>=r['target']:step='semiwon' if phase=='semi' else 'champion'
  reveal(r,msg,step)
 def public(r,p):
- return {k:r[k] for k in ['code','size','phase','status','teams','team_score','active','tried','holder','deadline','notice','reveal','round','qualified','winners','bracket','semi_index','finalists','duel_score','champion','target','host','buzz_seconds','answer_seconds','career_visible','career_step','passed']} | {'players':{k:{'name':v['name']} for k,v in r['players'].items()},'you':p,'question':(r['question'][0][:r['career_visible']] if r['phase']=='career' and r['status']!='reveal' else r['question'][0]) if r['question'] and r['phase'] not in ('lobby','done') else None,'server_time':now()}
+ return {k:r[k] for k in ['code','size','individual','capacity','phase','status','teams','team_score','active','tried','holder','deadline','notice','reveal','round','qualified','winners','bracket','semi_index','finalists','duel_score','champion','target','host','buzz_seconds','answer_seconds','career_visible','career_step','passed']} | {'players':{k:{'name':v['name']} for k,v in r['players'].items()},'you':p,'question':(r['question'][0][:r['career_visible']] if r['phase']=='career' and r['status']!='reveal' else r['question'][0]) if r['question'] and r['phase'] not in ('lobby','done') else None,'server_time':now()}
 def create(d):
- size=int(d.get('size',3));target=int(d.get('target',10));buzz=int(d.get('buzz_seconds',20));ans=int(d.get('answer_seconds',12))
- if size not in (2,3,4,5) or not 1<=target<=30 or not 5<=buzz<=120 or not 5<=ans<=60:raise ValueError('Configuração inválida.')
+ size=int(d.get('size',3));individual=d.get('individual',False) is True;target=int(d.get('target',10));buzz=int(d.get('buzz_seconds',20));ans=int(d.get('answer_seconds',12))
+ if size not in ((2,3) if individual else (2,3,4,5)) or not 1<=target<=30 or not 5<=buzz<=120 or not 5<=ans<=60:raise ValueError('Configuração inválida.')
  code=''.join(random.choices('ABCDEFGHJKLMNPQRSTUVWXYZ23456789',k=5))
  while code in ROOMS:code=''.join(random.choices('ABCDEFGHJKLMNPQRSTUVWXYZ23456789',k=5))
- r=dict(code=code,size=size,target=target,buzz_seconds=buzz,answer_seconds=ans,phase='lobby',status='lobby',players={},teams=[[],[]],team_score=[0,0],active=[],tried=[],holder=None,deadline=0,notice='',reveal=None,round=0,qualified=[],winners=[],bracket=[],semi_index=0,finalists=[],duel_score={},champion=None,host=None,question=None,team_turn=0,decks={'quiz':[],'career':[]},last={'quiz':None,'career':None},pending=None,career_visible=0,career_step=0,passed=[]);ROOMS[code]=r;return r
+ r=dict(code=code,size=size,individual=individual,capacity=size if individual else 2*size,target=target,buzz_seconds=buzz,answer_seconds=ans,phase='lobby',status='lobby',players={},teams=[[],[]],team_score=[0,0],active=[],tried=[],holder=None,deadline=0,notice='',reveal=None,round=0,qualified=[],winners=[],bracket=[],semi_index=0,finalists=[],duel_score={},champion=None,host=None,question=None,team_turn=0,decks={'quiz':[],'career':[]},last={'quiz':None,'career':None},pending=None,career_visible=0,career_step=0,passed=[]);ROOMS[code]=r;return r
 def join(r,d):
  if r['phase']!='lobby':raise ValueError('Partida já começou.')
  n=str(d.get('name','')).strip()[:25]
  if not n:raise ValueError('Informe seu nome.')
- if len(r['players'])>=2*r['size']:raise ValueError('Sala cheia.')
+ if len(r['players'])>=r['capacity']:raise ValueError('Sala cheia.')
  if any(norm(v['name'])==norm(n) for v in r['players'].values()):raise ValueError('Nome já utilizado.')
- p=secrets.token_urlsafe(18);r['players'][p]={'name':n};t=0 if len(r['teams'][0])<=len(r['teams'][1]) else 1;r['teams'][t].append(p)
+ p=secrets.token_urlsafe(18);r['players'][p]={'name':n}
+ if not r['individual']:
+  t=0 if len(r['teams'][0])<=len(r['teams'][1]) else 1;r['teams'][t].append(p)
  if not r['host']:r['host']=p
  return p
+def start(r):
+ if r['individual']:
+  if len(r['players'])!=r['capacity']:raise ValueError('Aguarde todos os jogadores.')
+  r['winners']=list(r['players']);random.shuffle(r['winners'])
+  if r['size']==2:
+   r['phase']='final';r['finalists']=r['winners'][:];r['duel_score']={x:0 for x in r['finalists']}
+  else:r['phase']='career'
+ else:
+  if any(len(t)!=r['size'] for t in r['teams']):raise ValueError('Preencha as duas equipes.')
+  r['phase']='team';random.shuffle(r['teams'][0]);random.shuffle(r['teams'][1])
+ new_question(r)
+
 # Use public opaque IDs separate from authentication secrets: never disclose a player's token.
 def output(r,p):
  s=public(r,p);mapping={key:v['id'] for key,v in r['players'].items()}
@@ -154,7 +168,7 @@ class Handler(BaseHTTPRequestHandler):
     if not r or p not in r['players']:raise ValueError('Sessão inválida.')
     tick(r)
     if act=='team':
-     if r['phase']!='lobby':raise ValueError('Partida em andamento.')
+     if r['phase']!='lobby' or r['individual']:raise ValueError('Escolha de equipe indisponível.')
      t=int(d.get('team'));old=0 if p in r['teams'][0] else 1
      if t not in (0,1):raise ValueError('Equipe inválida.')
      if t!=old:
@@ -162,8 +176,7 @@ class Handler(BaseHTTPRequestHandler):
       r['teams'][old].remove(p);r['teams'][t].append(p)
     elif act=='start':
      if p!=r['host'] or r['phase']!='lobby':raise ValueError('Ação indisponível.')
-     if any(len(t)!=r['size'] for t in r['teams']):raise ValueError('Preencha as duas equipes.')
-     r['phase']='team';random.shuffle(r['teams'][0]);random.shuffle(r['teams'][1]);new_question(r)
+     start(r)
     elif act=='buzz':
      if r['status']!='buzz' or p not in r['active'] or p in r['tried'] or d.get('round')!=r['round']:raise ValueError('Buzzer indisponível.')
      if r['phase']=='career' and d.get('career_step')!=r['career_step']:raise ValueError('A pista mudou. Tente novamente.')
