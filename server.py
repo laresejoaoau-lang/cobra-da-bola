@@ -6,17 +6,23 @@ from urllib.parse import urlparse, parse_qs
 ROOT=Path(__file__).parent
 BANK=json.loads((ROOT/'questions.json').read_text(encoding='utf8'))
 ROOMS={}; LOCK=threading.RLock()
+CATEGORIES={'geral':'Geral',**BANK['categories']}
+LEVELS={'mista':'Mista (25% / 45% / 30%)','facil':'Fácil','media':'Média','dificil':'Difícil'}
 def now(): return time.time()
 def norm(s): return ' '.join(re.sub(r'[^a-z0-9 ]',' ',unicodedata.normalize('NFKD',s.lower()).encode('ascii','ignore').decode()).split())
 def correct(s,answers):
  a=norm(s)
- return bool(a) and any(a==norm(b) or (len(a)>=5 and len(norm(b))>=5 and abs(len(a)-len(norm(b)))<=2 and SequenceMatcher(None,a,norm(b)).ratio()>=.88) for b in answers)
+ return bool(a) and any(a==norm(b) or (not any(ch.isdigit() for ch in a+norm(b)) and len(a)>=5 and len(norm(b))>=5 and abs(len(a)-len(norm(b)))<=2 and SequenceMatcher(None,a,norm(b)).ratio()>=.88) for b in answers)
 def name(r,p): return r['players'][p]['name']
+def available(r,kind):
+ return [i for i,item in enumerate(BANK[kind]) if (kind!='quiz' or r['category']=='geral' or item['category']==r['category']) and ((r['difficulty'] if kind=='quiz' else r['career_difficulty'])=='mista' or item['difficulty']==(r['difficulty'] if kind=='quiz' else r['career_difficulty']))]
 def pick(r,kind):
  if not r['decks'][kind]:
-  r['decks'][kind]=list(range(len(BANK[kind]))); random.shuffle(r['decks'][kind])
+  r['decks'][kind]=available(r,kind);random.shuffle(r['decks'][kind])
   if len(r['decks'][kind])>1 and r['decks'][kind][-1]==r['last'][kind]: r['decks'][kind][-1],r['decks'][kind][0]=r['decks'][kind][0],r['decks'][kind][-1]
- i=r['decks'][kind].pop(); r['last'][kind]=i; return BANK[kind][i]
+ i=r['decks'][kind].pop();r['last'][kind]=i;item=BANK[kind][i]
+ r['question_meta']={'difficulty':item['difficulty'],'category':item.get('category'),'display':item.get('display',item['answers'][0])}
+ return [item['clues'] if kind=='career' else item['question'],*item['answers']]
 def new_question(r):
  r['round']+=1; phase=r['phase']
  if phase=='team':
@@ -30,7 +36,7 @@ def new_question(r):
  if phase=='career':r['deadline']=0;r['notice']='Primeiro clube revelado. Dê seu palpite ou passe a pista.'
 
 def reveal(r,notice,next_step=None):
- r['status']='reveal';r['deadline']=now()+3.5;r['notice']=notice;r['reveal']=r['question'][1];r['holder']=None;r['pending']=next_step
+ r['status']='reveal';r['deadline']=now()+3.5;r['notice']=notice;r['reveal']=r['question_meta']['display'];r['holder']=None;r['pending']=next_step
 
 def advance(r):
  p=r['pending']; r['pending']=None
@@ -99,13 +105,15 @@ def award(r,p):
   if r['duel_score'][p]>=r['target']:step='semiwon' if phase=='semi' else 'champion'
  reveal(r,msg,step)
 def public(r,p):
- return {k:r[k] for k in ['code','size','individual','capacity','phase','status','teams','team_score','active','tried','holder','deadline','notice','reveal','round','qualified','winners','bracket','semi_index','finalists','duel_score','champion','target','host','buzz_seconds','answer_seconds','career_visible','career_step','passed']} | {'players':{k:{'name':v['name']} for k,v in r['players'].items()},'you':p,'question':(r['question'][0][:r['career_visible']] if r['phase']=='career' and r['status']!='reveal' else r['question'][0]) if r['question'] and r['phase'] not in ('lobby','done') else None,'server_time':now()}
+ return {k:r[k] for k in ['code','size','individual','capacity','phase','status','teams','team_score','active','tried','holder','deadline','notice','reveal','round','qualified','winners','bracket','semi_index','finalists','duel_score','champion','target','host','buzz_seconds','answer_seconds','career_visible','career_step','passed','category','difficulty','career_difficulty']} | {'players':{k:{'name':v['name']} for k,v in r['players'].items()},'you':p,'question':(r['question'][0][:r['career_visible']] if r['phase']=='career' and r['status']!='reveal' else r['question'][0]) if r['question'] and r['phase'] not in ('lobby','done') else None,'server_time':now(),'category_label':CATEGORIES[r['category']],'difficulty_label':LEVELS[r['difficulty']],'career_difficulty_label':LEVELS[r['career_difficulty']],'question_difficulty':r['question_meta']['difficulty'] if r['question'] and r['phase'] not in ('lobby','done') else None,'question_category':CATEGORIES.get(r['question_meta']['category']) if r['question'] and r['phase'] not in ('lobby','done') else None}
 def create(d):
  size=int(d.get('size',3));individual=d.get('individual',False) is True;target=int(d.get('target',10));buzz=int(d.get('buzz_seconds',20));ans=int(d.get('answer_seconds',12))
  if size not in ((2,3) if individual else (2,3,4,5)) or not 1<=target<=30 or not 5<=buzz<=120 or not 5<=ans<=60:raise ValueError('Configuração inválida.')
+ category=d.get('category','geral');difficulty=d.get('difficulty','mista');career_difficulty=d.get('career_difficulty','mista')
+ if category not in CATEGORIES or difficulty not in LEVELS or career_difficulty not in LEVELS:raise ValueError('Categoria ou dificuldade inválida.')
  code=''.join(random.choices('ABCDEFGHJKLMNPQRSTUVWXYZ23456789',k=5))
  while code in ROOMS:code=''.join(random.choices('ABCDEFGHJKLMNPQRSTUVWXYZ23456789',k=5))
- r=dict(code=code,size=size,individual=individual,capacity=size if individual else 2*size,target=target,buzz_seconds=buzz,answer_seconds=ans,phase='lobby',status='lobby',players={},teams=[[],[]],team_score=[0,0],active=[],tried=[],holder=None,deadline=0,notice='',reveal=None,round=0,qualified=[],winners=[],bracket=[],semi_index=0,finalists=[],duel_score={},champion=None,host=None,question=None,team_turn=0,decks={'quiz':[],'career':[]},last={'quiz':None,'career':None},pending=None,career_visible=0,career_step=0,passed=[]);ROOMS[code]=r;return r
+ r=dict(code=code,category=category,difficulty=difficulty,career_difficulty=career_difficulty,question_meta={},size=size,individual=individual,capacity=size if individual else 2*size,target=target,buzz_seconds=buzz,answer_seconds=ans,phase='lobby',status='lobby',players={},teams=[[],[]],team_score=[0,0],active=[],tried=[],holder=None,deadline=0,notice='',reveal=None,round=0,qualified=[],winners=[],bracket=[],semi_index=0,finalists=[],duel_score={},champion=None,host=None,question=None,team_turn=0,decks={'quiz':[],'career':[]},last={'quiz':None,'career':None},pending=None,career_visible=0,career_step=0,passed=[]);ROOMS[code]=r;return r
 def join(r,d):
  if r['phase']!='lobby':raise ValueError('Partida já começou.')
  n=str(d.get('name','')).strip()[:25]
