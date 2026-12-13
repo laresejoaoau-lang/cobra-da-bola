@@ -46,7 +46,7 @@ def visible_words(r):
 def buzz(r,p,seen=None):
  if r['phase']!='career':
   count=visible_words(r)
-  if isinstance(seen,int):count=max(1,min(count,seen))
+  if isinstance(seen,int):count=max(0,min(count,seen))
   r['frozen_words']=count
  r['holder']=p;r['status']='answer';r['deadline']=now()+r['answer_seconds'];r['notice']=name(r,p)+' acionou o buzzer!';r['bot_plan']=None
 

@@ -1,3 +1,15 @@
+# Cobra da Bola — Arena V9
+
+## Novidades da V9
+- Home organizada por modalidade, páginas separadas para salas, perfil/ranking e administração; formulário com opções avançadas recolhidas e campos relevantes à modalidade.
+- Placar compacto, cronômetro integrado, pergunta e buzzer em destaque, chat e moderação recolhidos. Layout responsivo.
+- Áudio: abra **Áudio** para selecionar e testar uma voz pt-BR do dispositivo e ligar/desligar narração. Não é usado fallback para vozes estrangeiras. Se não houver pt-BR, o texto e os efeitos continuam funcionando. A voz não é um arquivo de áudio profissional nem um serviço TTS externo.
+- Nos duelos clássicos, a narração usa somente palavras autorizadas pelo servidor, em pequenos trechos sem fila de fala acumulada. O início da fala e eventos de palavra guiam a exibição, com fallback de até aproximadamente 650 ms após recebimento de cada palavra (dependendo do navegador e rede). Em caso de voz lenta, palavras podem aparecer antes de serem faladas ou serem omitidas da narração para evitar atraso crescente. O clique local cancela a voz, envia a contagem de palavras visíveis e o servidor congela a pergunta para todos. Sincronização absoluta entre dispositivos não é garantida.
+- Ritmo padrão de 0,55 s por palavra, configurável em opções avançadas.
+- Carreiras e modalidades arcade mantêm suas regras anteriores de apresentação, com leitura de pistas/pergunta sem fila acumulada.
+- Banco de perguntas e persistência da V8 preservados. Para atualizar, envie todos os 11 arquivos ao mesmo repositório e aguarde o deploy do Render.
+- Validação: Chromium com HTML carregado localmente e ponte de chamadas HTTP ao servidor Python (a navegação direta foi bloqueada no ambiente). Testes de navegação das oito modalidades, layout 390 px, acesso a perfil/salas, início de partida contra bot e buzzer com voz simulada pt-BR. Voz real e sincronização entre dispositivos físicos ainda não validadas.
+
 # Cobra da Bola — Arena V8 (prévia ampliada)
 
 Projeto independente inspirado no formato descrito pelo usuário. Não é produto oficial do canal. A V8 preserva o jogo original e acrescenta módulos, sem dependências externas de Python.

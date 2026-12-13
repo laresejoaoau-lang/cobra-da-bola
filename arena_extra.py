@@ -19,7 +19,7 @@ def install(g):
   except (ValueError,KeyError,IndexError):pass
 OLD={};G={}
 def create(d):
- r=OLD['create'](d);r.update(game=d.get('game','classic'),ranked=bool(d.get('ranked',False)),adaptive=bool(d.get('adaptive',False)),public_room=bool(d.get('public_room',False)),replace_bots=bool(d.get('replace_bots',False)),sudden=bool(d.get('sudden',False)),handicap=max(0,min(3,int(d.get('handicap',0)))),read_seconds=max(1,min(10,float(d.get('read_seconds',4)))),word_seconds=max(.18,min(.9,float(d.get('word_seconds',.34)))),reveal_seconds=max(3,min(15,float(d.get('reveal_seconds',6)))),chat=[],blocked=[],finished_record=False,aid={'skip':3,'letters':1,'students':1,'choices':1},aid_text='',replay=None,contest=None,round_record=None,arc=None)
+ r=OLD['create'](d);r.update(game=d.get('game','classic'),ranked=bool(d.get('ranked',False)),adaptive=bool(d.get('adaptive',False)),public_room=bool(d.get('public_room',False)),replace_bots=bool(d.get('replace_bots',False)),sudden=bool(d.get('sudden',False)),handicap=max(0,min(3,int(d.get('handicap',0)))),read_seconds=max(1,min(10,float(d.get('read_seconds',4)))),word_seconds=max(.18,min(.9,float(d.get('word_seconds',.55)))),reveal_seconds=max(3,min(15,float(d.get('reveal_seconds',6)))),chat=[],blocked=[],finished_record=False,aid={'skip':3,'letters':1,'students':1,'choices':1},aid_text='',replay=None,contest=None,round_record=None,arc=None)
  if r['game'] not in ['classic',*ARCADE]:G['ROOMS'].pop(r['code'],None);raise ValueError('Modo inválido.')
  if r['game']!='classic':
   if r['game'] in ('survival','king','championship') and r['mode']=='solo':raise ValueError('Escolha amigos ou bots para este modo.')
@@ -238,7 +238,7 @@ def public(r,p):
   finally:r['question']=q
   s['question']=q[0][:r['career_visible']] if r['game']=='marathon' else q[0];s['question_difficulty']=r['question_meta']['difficulty'];s['question_category']=G['CATEGORIES'].get(r['question_meta']['category']);s['arcade']={k:r['arc'][k] for k in ['scores','lives','alive','submitted','stage','end']};s['arcade']['submitted']={x:(v if x==p or r['status']=='reveal' else 'responded') for x,v in s['arcade']['submitted'].items()}
  else:s=OLD['public'](r,p)
- contest=r.get('contest');s.update(game=r['game'],ranked=r['ranked'],chat=r['chat'][-25:],aid=r['aid'],aid_text=r['aid_text'],aid_options=r.get('aid_options',[]),replay=r['replay'],contest={k:contest[k] for k in ['player','votes','requested','resolved','answer']} if contest and r['status']=='reveal' else None,read_seconds=r['read_seconds'],reveal_seconds=r['reveal_seconds'],word_seconds=r['word_seconds'],question_id=r.get('qid') if r['status']=='reveal' else None)
+ contest=r.get('contest');s.update(game=r['game'],ranked=r['ranked'],chat=r['chat'][-25:],aid=r['aid'],aid_text=r['aid_text'],aid_options=r.get('aid_options',[]),replay=r['replay'],contest={k:contest[k] for k in ['player','votes','requested','resolved','answer']} if contest and r['status']=='reveal' else None,read_seconds=r['read_seconds'],reveal_seconds=r['reveal_seconds'],word_seconds=r['word_seconds'],word_start=r['word_start'],question_id=r.get('qid') if r['status']=='reveal' else None)
  if r['phase']=='done' and r.get('arc'):s['arcade']={'scores':r['arc']['scores'],'lives':r['arc']['lives']}
  if r.get('qid','').startswith('quiz:') and r.get('question') and r['status']!='ready' and (r['phase']=='arcade' or r['status']=='reveal' or visible_words(r)==len(r['question'][0].split())):
   s['visual']=G['BANK']['quiz'][int(r['qid'].split(':')[1])].get('visual')
