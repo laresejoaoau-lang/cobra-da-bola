@@ -1,0 +1,22 @@
+# Cobra da Bola — Arena (MVP)
+
+Projeto independente, inspirado no formato descrito pelo usuário. Não é um produto oficial do canal.
+
+## Rodar
+1. Instale Python 3.9+ (se ainda não tiver).
+2. Extraia o ZIP e abra o terminal na pasta extraída.
+3. Execute `python server.py` (Windows: também pode usar `py server.py`).
+4. Abra http://localhost:8080 no navegador.
+
+Na mesma rede Wi-Fi, os amigos acessam `http://IP-DO-COMPUTADOR:8080` (libere o acesso do Python no firewall se necessário). Para amigos fora da rede, hospede o servidor em uma plataforma que execute Python continuamente e abra a URL pública; o projeto ainda não está hospedado. O servidor aceita a variável de ambiente PORT. Não exponha o servidor de desenvolvimento diretamente à internet sem um proxy HTTPS e controles de segurança.
+
+## Regras
+- Duas equipes de 2–5 jogadores; anfitrião inicia quando as vagas estiverem completas. Todos participam, inclusive o anfitrião.
+- Duelo por pergunta, com alternância de participantes. Buzzer por ordem de recebimento no servidor; o adversário responde se o primeiro errar ou estourar o tempo.
+- A equipe que atingir o alvo (10 por padrão) vence. No 2x2, seus integrantes vão direto à final. Nos outros modos, acertar uma carreira garante uma vaga (2 ou 4). Os demais disputam as vagas restantes. Cada carreira começa mostrando apenas o primeiro clube do banco. Um palpite errado (ou tempo de resposta esgotado) elimina o participante somente daquela carreira e revela a próxima pista, quando houver. O botão Passar (tecla P) registra um voto por pista; a próxima pista aparece quando todos os participantes ainda aptos passam. Os votos são reiniciados a cada pista ou erro. Quem passou ainda pode acionar o buzzer enquanto a pista não mudar. Sem limite de tempo para decidir entre buzzer e passar nessa fase; o tempo para digitar a resposta permanece. Se todos errarem ou todos passarem na última pista, a resposta é revelada e começa outra carreira. Ao acertar, a vaga é garantida e a trajetória do banco é revelada.
+- No 5x5, semifinais 1º x 4º e 2º x 3º, sucessivas; vencedores vão à final. Final e semifinal usam o mesmo alvo de pontos.
+- Todos permanecem na sala como espectadores quando eliminados. Anfitrião pode pular pergunta e reiniciar o torneio após a final. O botão sair remove a sessão local; não libera a vaga no servidor.
+- Banco editável: `questions.json`, com 100 perguntas e 27 trajetórias (recortes históricos, não necessariamente carreiras completas). Respostas aceitam aliases, acentos e pequenas diferenças. Perguntas embaralhadas e sem repetição até esgotar o banco.
+
+## Limites do protótipo
+Estado em memória: reiniciar o servidor apaga as salas. Reconexão no mesmo navegador funciona enquanto a sala existir. Sincronização por polling de 300 ms e arbitragem do buzzer pelo servidor, com possível diferença de latência entre jogadores. Sem cadastro, ranking global, bots, chat, painel de apresentador separado, persistência, controles de moderação ou áudio. As perguntas ainda não foram auditadas individualmente em fontes externas. Para implantação pública, adicione HTTPS, rate limiting, expiração de salas, autenticação e monitoramento.

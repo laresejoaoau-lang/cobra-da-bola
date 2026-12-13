@@ -1,0 +1,785 @@
+{
+  "quiz": [
+    [
+      "Quem marcou o gol do título mundial do São Paulo em 2005?",
+      "Mineiro"
+    ],
+    [
+      "Qual seleção venceu a Copa do Mundo de 2002?",
+      "Brasil"
+    ],
+    [
+      "Qual país sediou a Copa do Mundo de 2010?",
+      "África do Sul"
+    ],
+    [
+      "Qual clube venceu a Champions League de 2004?",
+      "Porto",
+      "FC Porto"
+    ],
+    [
+      "Quem marcou a famosa Mão de Deus na Copa de 1986?",
+      "Diego Maradona",
+      "Maradona"
+    ],
+    [
+      "Qual seleção venceu a Copa do Mundo de 2014?",
+      "Alemanha"
+    ],
+    [
+      "Qual clube manda seus jogos em Anfield?",
+      "Liverpool"
+    ],
+    [
+      "Qual seleção venceu a Eurocopa de 2004?",
+      "Grécia"
+    ],
+    [
+      "Qual clube brasileiro é conhecido como Galo?",
+      "Atlético Mineiro",
+      "Atlético-MG",
+      "CAM"
+    ],
+    [
+      "Qual país venceu a primeira Copa do Mundo, em 1930?",
+      "Uruguai"
+    ],
+    [
+      "Qual goleiro brasileiro ficou conhecido por marcar mais de 100 gols?",
+      "Rogério Ceni",
+      "Ceni"
+    ],
+    [
+      "Qual clube venceu a Libertadores em 2012?",
+      "Corinthians"
+    ],
+    [
+      "Qual seleção ganhou a Copa de 1998?",
+      "França"
+    ],
+    [
+      "Qual clube espanhol joga no Santiago Bernabéu?",
+      "Real Madrid",
+      "Real"
+    ],
+    [
+      "Quem marcou dois gols na final da Copa de 2002?",
+      "Ronaldo Fenômeno",
+      "Ronaldo",
+      "R9",
+      "Ronaldo Nazário"
+    ],
+    [
+      "Qual clube inglês é conhecido como Red Devils?",
+      "Manchester United",
+      "Man United",
+      "United"
+    ],
+    [
+      "Qual país sediou a Copa de 1986?",
+      "México"
+    ],
+    [
+      "Qual seleção venceu a Eurocopa de 2016?",
+      "Portugal"
+    ],
+    [
+      "Qual clube venceu a Libertadores em 2019?",
+      "Flamengo"
+    ],
+    [
+      "Quem foi o técnico do Brasil na conquista do penta?",
+      "Luiz Felipe Scolari",
+      "Felipão",
+      "Scolari"
+    ],
+    [
+      "Qual seleção venceu a Copa de 2018?",
+      "França"
+    ],
+    [
+      "Qual clube italiano é conhecido como Vecchia Signora?",
+      "Juventus",
+      "Juve"
+    ],
+    [
+      "Qual clube argentino manda seus jogos na Bombonera?",
+      "Boca Juniors",
+      "Boca"
+    ],
+    [
+      "Qual seleção venceu a Copa do Mundo de 1966?",
+      "Inglaterra"
+    ],
+    [
+      "Quem marcou o gol da final da Copa de 2010?",
+      "Andrés Iniesta",
+      "Iniesta"
+    ],
+    [
+      "Qual clube brasileiro venceu a Libertadores de 1983?",
+      "Grêmio"
+    ],
+    [
+      "Qual clube venceu a Champions League de 1999?",
+      "Manchester United",
+      "Man United",
+      "United"
+    ],
+    [
+      "Qual país sediou a Copa do Mundo de 1994?",
+      "Estados Unidos",
+      "EUA",
+      "USA"
+    ],
+    [
+      "Qual seleção venceu a Copa América de 2019?",
+      "Brasil"
+    ],
+    [
+      "Qual clube venceu a Champions League de 2012?",
+      "Chelsea"
+    ],
+    [
+      "Qual jogador era conhecido como O Rei do Futebol?",
+      "Pelé",
+      "Edson Arantes do Nascimento"
+    ],
+    [
+      "Qual clube venceu a Libertadores de 2008?",
+      "LDU Quito",
+      "LDU",
+      "Liga de Quito"
+    ],
+    [
+      "Qual seleção venceu a Copa de 2006?",
+      "Itália"
+    ],
+    [
+      "Qual jogador uruguaio ficou conhecido como El Pistolero?",
+      "Luis Suárez",
+      "Suárez"
+    ],
+    [
+      "Qual clube venceu a Libertadores de 2020?",
+      "Palmeiras"
+    ],
+    [
+      "Qual clube francês venceu a Champions League de 1993?",
+      "Olympique de Marseille",
+      "Marseille",
+      "Olympique de Marselha",
+      "Marselha"
+    ],
+    [
+      "Qual seleção venceu a Copa de 1958?",
+      "Brasil"
+    ],
+    [
+      "Quem fez o gol decisivo da final da Copa de 2014?",
+      "Mario Götze",
+      "Gotze",
+      "Götze"
+    ],
+    [
+      "Qual clube alemão é conhecido como BVB?",
+      "Borussia Dortmund",
+      "Dortmund"
+    ],
+    [
+      "Qual país sediou a Copa de 1970?",
+      "México"
+    ],
+    [
+      "Qual clube brasileiro venceu a Libertadores em 1998?",
+      "Vasco da Gama",
+      "Vasco"
+    ],
+    [
+      "Qual seleção venceu a Copa do Mundo de 2022?",
+      "Argentina"
+    ],
+    [
+      "Qual clube venceu a Champions League de 2019?",
+      "Liverpool"
+    ],
+    [
+      "Qual jogador brasileiro era conhecido como O Bruxo?",
+      "Ronaldinho Gaúcho",
+      "Ronaldinho"
+    ],
+    [
+      "Qual clube italiano manda seus jogos no estádio Diego Armando Maradona?",
+      "Napoli",
+      "Nápoles"
+    ],
+    [
+      "Qual seleção ganhou a Copa do Mundo de 1978?",
+      "Argentina"
+    ],
+    [
+      "Qual clube venceu a Libertadores em 2006?",
+      "Internacional",
+      "Inter",
+      "Inter de Porto Alegre"
+    ],
+    [
+      "Quem marcou o gol do título português na final da Euro 2016?",
+      "Éder",
+      "Eder"
+    ],
+    [
+      "Qual clube venceu a Champions League de 2010?",
+      "Inter de Milão",
+      "Internazionale",
+      "Inter Milan",
+      "Inter"
+    ],
+    [
+      "Qual seleção ganhou a Copa América de 2016?",
+      "Chile"
+    ],
+    [
+      "Qual clube brasileiro venceu a Libertadores em 2013?",
+      "Atlético Mineiro",
+      "Atlético-MG",
+      "CAM"
+    ],
+    [
+      "Qual país sediou a Copa do Mundo de 2006?",
+      "Alemanha"
+    ],
+    [
+      "Quem foi o técnico da Espanha na Copa do Mundo de 2010?",
+      "Vicente del Bosque",
+      "Del Bosque"
+    ],
+    [
+      "Qual clube venceu a Premier League de 2015–16?",
+      "Leicester City",
+      "Leicester"
+    ],
+    [
+      "Qual seleção ganhou a Copa do Mundo de 1982?",
+      "Itália"
+    ],
+    [
+      "Qual clube venceu a Libertadores em 2011?",
+      "Santos"
+    ],
+    [
+      "Qual jogador francês recebeu o prêmio de melhor jogador da Copa de 2006?",
+      "Zinedine Zidane",
+      "Zidane"
+    ],
+    [
+      "Qual clube venceu a Champions League de 2005?",
+      "Liverpool"
+    ],
+    [
+      "Qual seleção venceu a Copa América de 2011?",
+      "Uruguai"
+    ],
+    [
+      "Qual jogador argentino foi conhecido como La Pulga?",
+      "Lionel Messi",
+      "Messi"
+    ],
+    [
+      "Qual clube venceu a Libertadores de 2014?",
+      "San Lorenzo"
+    ],
+    [
+      "Qual seleção venceu a Copa de 1950?",
+      "Uruguai"
+    ],
+    [
+      "Qual clube venceu a Champions League de 2020?",
+      "Bayern de Munique",
+      "Bayern Munich",
+      "Bayern"
+    ],
+    [
+      "Qual jogador marcou o gol do título do Corinthians no Mundial de 2012?",
+      "Paolo Guerrero",
+      "Guerrero"
+    ],
+    [
+      "Qual clube ganhou a Libertadores de 2016?",
+      "Atlético Nacional"
+    ],
+    [
+      "Qual país sediou a Copa do Mundo de 2018?",
+      "Rússia"
+    ],
+    [
+      "Qual clube venceu a Champions League de 2006?",
+      "Barcelona",
+      "Barça"
+    ],
+    [
+      "Qual seleção venceu a Copa de 1962?",
+      "Brasil"
+    ],
+    [
+      "Qual clube ganhou a Libertadores em 2023?",
+      "Fluminense",
+      "Flu"
+    ],
+    [
+      "Qual seleção venceu a Eurocopa de 1992?",
+      "Dinamarca"
+    ],
+    [
+      "Qual clube venceu a Champions League de 2023?",
+      "Manchester City",
+      "Man City",
+      "City"
+    ],
+    [
+      "Qual jogador croata recebeu a Bola de Ouro de 2018?",
+      "Luka Modrić",
+      "Modric"
+    ],
+    [
+      "Qual clube venceu a Libertadores de 2017?",
+      "Grêmio"
+    ],
+    [
+      "Qual país sediou a Copa do Mundo de 1982?",
+      "Espanha"
+    ],
+    [
+      "Qual clube venceu a Champions League de 1995?",
+      "Ajax"
+    ],
+    [
+      "Qual seleção venceu a Copa América de 2015?",
+      "Chile"
+    ],
+    [
+      "Qual clube venceu a Libertadores de 2005?",
+      "São Paulo",
+      "São Paulo FC",
+      "SPFC"
+    ],
+    [
+      "Qual seleção venceu a Eurocopa de 2024?",
+      "Espanha"
+    ],
+    [
+      "Qual clube venceu a Champions League de 1992?",
+      "Barcelona",
+      "Barça"
+    ],
+    [
+      "Qual jogador marcou três gols na final da Copa de 1966?",
+      "Geoff Hurst",
+      "Hurst"
+    ],
+    [
+      "Qual clube venceu a Libertadores de 2022?",
+      "Flamengo"
+    ],
+    [
+      "Qual seleção venceu a Copa do Mundo de 1974?",
+      "Alemanha Ocidental",
+      "Alemanha",
+      "RFA"
+    ],
+    [
+      "Qual clube venceu a Champions League de 1997?",
+      "Borussia Dortmund",
+      "Dortmund"
+    ],
+    [
+      "Qual jogador brasileiro ficou conhecido como Baixinho?",
+      "Romário"
+    ],
+    [
+      "Qual clube venceu a Libertadores de 2009?",
+      "Estudiantes de La Plata",
+      "Estudiantes"
+    ],
+    [
+      "Qual seleção venceu a Copa América de 2021?",
+      "Argentina"
+    ],
+    [
+      "Qual clube venceu a Champions League de 2013?",
+      "Bayern de Munique",
+      "Bayern Munich",
+      "Bayern"
+    ],
+    [
+      "Qual país sediou a Copa do Mundo de 1990?",
+      "Itália"
+    ],
+    [
+      "Qual clube ganhou a Libertadores de 1999?",
+      "Palmeiras"
+    ],
+    [
+      "Qual seleção venceu a Eurocopa de 2000?",
+      "França"
+    ],
+    [
+      "Qual clube venceu a Champions League de 2007?",
+      "Milan",
+      "AC Milan"
+    ],
+    [
+      "Qual jogador recebeu a Bola de Ouro de 2007?",
+      "Kaká",
+      "Ricardo Kaká"
+    ],
+    [
+      "Qual clube ganhou a Libertadores de 2010?",
+      "Internacional",
+      "Inter"
+    ],
+    [
+      "Qual país sediou a Copa de 2002 junto com o Japão?",
+      "Coreia do Sul",
+      "Coréia do Sul"
+    ],
+    [
+      "Qual clube venceu a Champions League de 2021?",
+      "Chelsea"
+    ],
+    [
+      "Qual seleção venceu a Copa América de 2007?",
+      "Brasil"
+    ],
+    [
+      "Qual clube brasileiro é conhecido como Furacão?",
+      "Athletico Paranaense",
+      "Atlético Paranaense",
+      "CAP",
+      "Athletico-PR"
+    ],
+    [
+      "Qual seleção venceu a Copa do Mundo de 1990?",
+      "Alemanha Ocidental",
+      "Alemanha",
+      "RFA"
+    ],
+    [
+      "Qual jogador recebeu a Bola de Ouro de 2005?",
+      "Ronaldinho Gaúcho",
+      "Ronaldinho"
+    ],
+    [
+      "Qual clube venceu a Libertadores de 2015?",
+      "River Plate",
+      "River"
+    ]
+  ],
+  "career": [
+    [
+      [
+        "2002–2003 • Sporting CP",
+        "2003–2009 • Manchester United",
+        "2009–2018 • Real Madrid",
+        "2018–2021 • Juventus",
+        "2021–2022 • Manchester United",
+        "2023 • Al Nassr (estreia)"
+      ],
+      "Cristiano Ronaldo",
+      "CR7",
+      "Cristiano"
+    ],
+    [
+      [
+        "2004–2021 • Barcelona",
+        "2021–2023 • PSG",
+        "2023 • Inter Miami (chegada)"
+      ],
+      "Lionel Messi",
+      "Messi"
+    ],
+    [
+      [
+        "2009–2013 • Santos",
+        "2013–2017 • Barcelona",
+        "2017–2023 • PSG",
+        "2023–2025 • Al Hilal",
+        "2025 • Santos (retorno)"
+      ],
+      "Neymar",
+      "Neymar Jr"
+    ],
+    [
+      [
+        "1998–2001 • Grêmio",
+        "2001–2003 • PSG",
+        "2003–2008 • Barcelona",
+        "2008–2011 • Milan",
+        "2011–2012 • Flamengo",
+        "2012–2014 • Atlético Mineiro",
+        "2014–2015 • Querétaro",
+        "2015 • Fluminense"
+      ],
+      "Ronaldinho Gaúcho",
+      "Ronaldinho"
+    ],
+    [
+      [
+        "1993–1994 • Cruzeiro",
+        "1994–1996 • PSV",
+        "1996–1997 • Barcelona",
+        "1997–2002 • Inter de Milão",
+        "2002–2007 • Real Madrid",
+        "2007–2008 • Milan",
+        "2009–2011 • Corinthians"
+      ],
+      "Ronaldo Fenômeno",
+      "Ronaldo",
+      "R9",
+      "Ronaldo Nazário"
+    ],
+    [
+      [
+        "2001–2003 • São Paulo",
+        "2003–2009 • Milan",
+        "2009–2013 • Real Madrid",
+        "2013–2014 • Milan",
+        "2014 • São Paulo (empréstimo)",
+        "2015–2017 • Orlando City"
+      ],
+      "Kaká",
+      "Ricardo Kaká"
+    ],
+    [
+      [
+        "2005–2006 • Nacional",
+        "2006–2007 • Groningen",
+        "2007–2011 • Ajax",
+        "2011–2014 • Liverpool",
+        "2014–2020 • Barcelona",
+        "2020–2022 • Atlético de Madrid",
+        "2022 • Nacional",
+        "2023 • Grêmio",
+        "2024 • Inter Miami (chegada)"
+      ],
+      "Luis Suárez",
+      "Suárez"
+    ],
+    [
+      [
+        "1999–2001 • Malmö FF",
+        "2001–2004 • Ajax",
+        "2004–2006 • Juventus",
+        "2006–2009 • Inter de Milão",
+        "2009–2010 • Barcelona",
+        "2010–2012 • Milan (inicialmente por empréstimo)",
+        "2012–2016 • PSG",
+        "2016–2018 • Manchester United",
+        "2018–2019 • LA Galaxy",
+        "2020–2023 • Milan"
+      ],
+      "Zlatan Ibrahimović",
+      "Ibrahimovic",
+      "Zlatan",
+      "Ibra"
+    ],
+    [
+      [
+        "2003–2008 • Dinamo Zagreb (inclui empréstimos)",
+        "2008–2012 • Tottenham",
+        "2012–2025 • Real Madrid"
+      ],
+      "Luka Modrić",
+      "Modric"
+    ],
+    [
+      [
+        "2008–2010 • Lech Poznań",
+        "2010–2014 • Borussia Dortmund",
+        "2014–2022 • Bayern de Munique",
+        "2022 • Barcelona (chegada)"
+      ],
+      "Robert Lewandowski",
+      "Lewandowski",
+      "Lewa"
+    ],
+    [
+      [
+        "2010–2012 • Al Mokawloon",
+        "2012–2014 • Basel",
+        "2014–2016 • Chelsea (inclui empréstimos)",
+        "2016–2017 • Roma",
+        "2017 • Liverpool (chegada)"
+      ],
+      "Mohamed Salah",
+      "Salah",
+      "Mo Salah"
+    ],
+    [
+      [
+        "2005–2009 • Lyon",
+        "2009–2023 • Real Madrid",
+        "2023 • Al Ittihad (chegada)"
+      ],
+      "Karim Benzema",
+      "Benzema"
+    ],
+    [
+      [
+        "2015–2017 • Monaco",
+        "2017–2018 • PSG (empréstimo)",
+        "2018–2024 • PSG",
+        "2024 • Real Madrid (chegada)"
+      ],
+      "Kylian Mbappé",
+      "Mbappe"
+    ],
+    [
+      [
+        "2016 • Bryne",
+        "2017–2019 • Molde",
+        "2019–2020 • Salzburg",
+        "2020–2022 • Borussia Dortmund",
+        "2022 • Manchester City (chegada)"
+      ],
+      "Erling Haaland",
+      "Haaland"
+    ],
+    [
+      [
+        "2008–2012 • Genk",
+        "2012–2014 • Chelsea (inclui empréstimo ao Werder Bremen)",
+        "2014–2015 • Wolfsburg",
+        "2015–2025 • Manchester City"
+      ],
+      "Kevin De Bruyne",
+      "De Bruyne",
+      "KDB"
+    ],
+    [
+      [
+        "1994–1999 • Monaco",
+        "1999 • Juventus",
+        "1999–2007 • Arsenal",
+        "2007–2010 • Barcelona",
+        "2010–2014 • New York Red Bulls (inclui empréstimo ao Arsenal)"
+      ],
+      "Thierry Henry",
+      "Henry"
+    ],
+    [
+      [
+        "1989–1992 • Cannes",
+        "1992–1996 • Bordeaux",
+        "1996–2001 • Juventus",
+        "2001–2006 • Real Madrid"
+      ],
+      "Zinedine Zidane",
+      "Zidane"
+    ],
+    [
+      [
+        "2002–2004 • Everton",
+        "2004–2017 • Manchester United",
+        "2017–2018 • Everton",
+        "2018–2019 • DC United",
+        "2020–2021 • Derby County"
+      ],
+      "Wayne Rooney",
+      "Rooney"
+    ],
+    [
+      [
+        "1998–2015 • Liverpool",
+        "2015–2016 • LA Galaxy"
+      ],
+      "Steven Gerrard",
+      "Gerrard"
+    ],
+    [
+      [
+        "1995–2001 • West Ham (inclui empréstimo ao Swansea)",
+        "2001–2014 • Chelsea",
+        "2014–2015 • Manchester City",
+        "2015–2016 • New York City FC"
+      ],
+      "Frank Lampard",
+      "Lampard"
+    ],
+    [
+      [
+        "1992–2003 • Manchester United (inclui empréstimo ao Preston)",
+        "2003–2007 • Real Madrid",
+        "2007–2012 • LA Galaxy (inclui empréstimos ao Milan)",
+        "2013 • PSG"
+      ],
+      "David Beckham",
+      "Beckham"
+    ],
+    [
+      [
+        "1995–2001 • Parma",
+        "2001–2018 • Juventus",
+        "2018–2019 • PSG",
+        "2019–2021 • Juventus",
+        "2021–2023 • Parma"
+      ],
+      "Gianluigi Buffon",
+      "Buffon"
+    ],
+    [
+      [
+        "2005–2011 • Schalke 04",
+        "2011 • Bayern de Munique (chegada)"
+      ],
+      "Manuel Neuer",
+      "Neuer"
+    ],
+    [
+      [
+        "2005–2006 • Fluminense",
+        "2007–2022 • Real Madrid",
+        "2022–2023 • Olympiacos",
+        "2023–2024 • Fluminense"
+      ],
+      "Marcelo",
+      "Marcelo Vieira"
+    ],
+    [
+      [
+        "2001–2002 • Bahia",
+        "2002–2008 • Sevilla",
+        "2008–2016 • Barcelona",
+        "2016–2017 • Juventus",
+        "2017–2019 • PSG",
+        "2019–2021 • São Paulo",
+        "2021–2022 • Barcelona",
+        "2022–2023 • Pumas"
+      ],
+      "Daniel Alves",
+      "Dani Alves"
+    ],
+    [
+      [
+        "2009–2011 • Genk",
+        "2011–2018 • Chelsea (inclui empréstimo ao Atlético de Madrid)",
+        "2018 • Real Madrid (chegada)"
+      ],
+      "Thibaut Courtois",
+      "Courtois"
+    ],
+    [
+      [
+        "2009–2011 • Anderlecht",
+        "2011–2014 • Chelsea (inclui empréstimos ao West Brom e Everton)",
+        "2014–2017 • Everton",
+        "2017–2019 • Manchester United",
+        "2019–2021 • Inter de Milão",
+        "2021–2024 • Chelsea (inclui empréstimos à Inter e Roma)",
+        "2024 • Napoli (chegada)"
+      ],
+      "Romelu Lukaku",
+      "Lukaku"
+    ]
+  ]
+}
