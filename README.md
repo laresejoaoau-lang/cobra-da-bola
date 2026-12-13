@@ -1,53 +1,38 @@
-# Cobra da Bola — Arena V6
+# Cobra da Bola — Arena V8 (prévia ampliada)
 
-Projeto independente, inspirado no formato descrito pelo usuário. Não é um produto oficial do canal.
+Projeto independente inspirado no formato descrito pelo usuário. Não é produto oficial do canal. A V8 preserva o jogo original e acrescenta módulos, sem dependências externas de Python.
 
-## Rodar
-1. Instale Python 3.9+ (se ainda não tiver).
-2. Extraia o ZIP e abra o terminal na pasta extraída.
-3. Execute `python server.py` (Windows: também pode usar `py server.py`).
-4. Abra http://localhost:8080 no navegador.
+## Atualizar o site existente no Render
 
-Na mesma rede Wi-Fi, os amigos acessam `http://IP-DO-COMPUTADOR:8080` (libere o acesso do Python no firewall se necessário). Para amigos fora da rede, hospede o servidor em uma plataforma que execute Python continuamente e abra a URL pública; se você ainda não tiver hospedagem. O servidor aceita a variável de ambiente PORT. Não exponha o servidor de desenvolvimento diretamente à internet sem um proxy HTTPS e controles de segurança.
+1. Extraia o ZIP e envie **todos os arquivos** diretamente na raiz do mesmo repositório GitHub. Substitua os anteriores, não envie só o ZIP. Não envie `arena.sqlite3` (criado pelo servidor) nem chaves secretas. O endereço do site permanece igual.
+2. Commit changes; Auto-Deploy ou Manual Deploy → Deploy latest commit. Build Command `echo Ready`, Start Command `python server.py`, Python 3.10+ (Render já usa versões recentes). Salas abertas são encerradas pelo deploy.
+3. Opcional: em Environment no Render, defina `COBRA_ADMIN_KEY` para uma senha aleatória, forte e privada. Não a escreva no GitHub nem compartilhe com amigos. Sem essa variável o painel administrativo fica desativado. O painel permite carregar/editar/adicionar por JSON e listar denúncias.
+4. **Persistência real:** o banco SQLite é salvo em `arena.sqlite3` por padrão. O plano Free do Render apaga arquivos locais em restart/redeploy/suspensão. Para manter perfis, ranking, denúncias e edições, anexe um disco persistente num plano pago, por exemplo `/var/data`, e defina `COBRA_DB=/var/data/arena.sqlite3`. A V8 não possui integração com PostgreSQL. Não use o ranking como histórico durável até configurar armazenamento. Documentação: https://render.com/docs/free e https://render.com/docs/disks. As salas continuam em memória mesmo com disco.
+5. Para testar no PC, abra terminal na pasta e rode `python server.py`, abra http://localhost:8080. Use `PORT` para mudar a porta.
 
-## Novos formatos (V3)
+## Modos
 
-- 1x1: dois jogadores, final direta até a pontuação configurada (10 por padrão).
-- Individual de 3: todos disputam a fase de carreira; os dois primeiros classificados disputam a final.
-- Os modos de equipes 2x2 a 5x5 continuam disponíveis.
-- Para atualizar no Render, substitua os arquivos na raiz do repositório GitHub e faça commit. Se Auto-Deploy estiver desativado, use Manual Deploy → Deploy latest commit. Salas em andamento serão perdidas na reinicialização.
+- Original: 1x1, individual de 3, 2x2 a 5x5; pontos, classificação, carreira progressiva, final e semifinal preservados. Amigo ou bot. Buzzer com revelação palavra por palavra e congelamento no servidor. Erro vale ponto do adversário, unanimidade para passar. Preparação, duração, velocidade e resultado configuráveis; morte súbita opcional (dois de diferença ao alcançar o alvo). Handicap de até 3 pontos em 1x1 contra bot. Ordem de chegada do servidor continua sendo a regra; não existe compensação de latência implementada nesta versão.
+- Show do Milhão: 15 perguntas, prêmios virtuais, marcos de segurança, 3 pulos e uma ajuda de cada tipo (Cartas, Placas clicáveis, Universitários). Os universitários usam respostas simuladas. Pulso sonoro a partir da quinta pergunta. Sem dinheiro real.
+- Sobrevivência: respostas simultâneas, três vidas por pessoa; erros, passes ou tempo esgotado custam vida. Último sobrevivente ganha (se todos forem eliminados juntos, maior pontuação; empate usa ordem interna).
+- Contra o relógio: solo, 60/120/180 s, respostas e passes, contagem total.
+- Maratona: solo ou grupo/bots; clubes progressivos, erro bloqueia aquela carreira, votos para passar, primeiro acerto encerra a carreira. Vence quem atingir a meta de acertos.
+- Rei da mesa: dois ativos por pergunta; um acerto isolado mantém o vencedor e desloca o perdedor ao fim da fila. Meta de acertos define campeão. Empate na pergunta mantém a dupla.
+- Campeonato: classificação em cinco perguntas simultâneas (grupo único), até quatro classificados, semifinais e final, duelos com meta configurada. Com três, líder vai direto à final. Empates na fase de grupo seguem ordem interna sorteada. Não é ainda um campeonato de múltiplos grupos.
+- Desafio diário: solo, dez perguntas sorteadas por data UTC. Só o primeiro resultado final de cada perfil é registrado no ranking diário; sem perfil, não há registro. Não há garantia contra pessoas que consultem respostas ou joguem como convidado antes.
 
-## Banco de perguntas V6
+## Perfis e dados
 
-- 10 categorias, cada uma com 200 perguntas: 25 muito fáceis (12,5%), 25 fáceis (12,5%), 90 médias (45%), 40 difíceis (20%), 20 impossíveis (10%). Geral reúne as 2.000 perguntas sem criar cópias.
-- 150 carreiras: 19 muito fáceis, 19 fáceis, 67 médias, 30 difíceis e 15 impossíveis. Arredondamento necessário porque 25% e 45% de 150 não são números inteiros.
-- O anfitrião escolhe categoria, dificuldade das perguntas e dificuldade das carreiras separadamente na criação da sala. O padrão é Geral + Mista. No modo misto, todo o conjunto escolhido é embaralhado no servidor; a distribuição é a do banco, não uma cota rígida a cada 10 perguntas.
-- As perguntas não se repetem até acabar o conjunto selecionado; a revanche preserva o baralho restante enquanto o servidor e a sala existirem.
-- Recorte histórico: campeonatos, resultados e estatísticas em geral até 2024; carreiras com passagens registradas até 2025. A data da pista é o ano de início da passagem/chegada, não o período integral de contrato. Algumas trajetórias incluem empréstimos e times B; não são necessariamente exaustivas. Dificuldade é estimativa editorial.
-- Referências históricas de consulta no campo `notes` do JSON: FIFA, UEFA, RSSSF, France Football e ge. As 2.000 perguntas e 150 trajetórias não foram verificadas individualmente; revise eventuais ambiguidades antes de competições formais.
-- Para atualizar o Render existente: substitua os quatro arquivos juntos, porque o novo formato de `questions.json` requer o `server.py` e `index.html` da V6. O endereço público permanece o mesmo.
+Cadastro opcional, chave de recuperação privada (guarde a chave), XP, nível, ELO, precisão, melhor combo, conquistas, reação média, recorde do milhão, histórico e desempenho por categoria. Ranking global, mensal (incrementos ELO mensais), favoritos no navegador a partir do ranking global e ranking diário. Ranqueada apenas 1x1 humano, ambos com perfil. Não há matchmaking automático, email, senha tradicional, recuperação da chave perdida nem proteção suficiente para competição pública de alto risco. Favoritos são locais e limitados aos 50 perfis do ranking global. As estatísticas são iniciais, não auditadas para uso competitivo.
 
-## Regras
-- Duas equipes de 2–5 jogadores; anfitrião inicia quando as vagas estiverem completas. Todos participam, inclusive o anfitrião.
-- Duelo por pergunta, com alternância de participantes. Buzzer por ordem de recebimento no servidor; o adversário ganha um ponto se o primeiro errar ou estourar o tempo; não há segunda tentativa. Os dois duelistas precisam votar Passar para pular sem pontuação.
-- A equipe que atingir o alvo (10 por padrão) vence. No 2x2, seus integrantes vão direto à final. Nos outros modos, acertar uma carreira garante uma vaga (2 ou 4). Os demais disputam as vagas restantes. Cada carreira começa mostrando apenas o primeiro clube do banco. Um palpite errado (ou tempo de resposta esgotado) elimina o participante somente daquela carreira e revela a próxima pista, quando houver. O botão Passar (tecla P) registra um voto por pista; a próxima pista aparece quando todos os participantes ainda aptos passam. Os votos são reiniciados a cada pista ou erro. Quem passou ainda pode acionar o buzzer enquanto a pista não mudar. Sem limite de tempo para decidir entre buzzer e passar nessa fase; o tempo para digitar a resposta permanece. Se todos errarem ou todos passarem na última pista, a resposta é revelada e começa outra carreira. Ao acertar, a vaga é garantida e a trajetória do banco é revelada.
-- No 5x5, semifinais 1º x 4º e 2º x 3º, sucessivas; vencedores vão à final. Final e semifinal usam o mesmo alvo de pontos.
-- Todos permanecem na sala como espectadores quando eliminados. Anfitrião pode reiniciar o torneio após a final, mas não pode pular perguntas unilateralmente. O botão Sair da sala encerra a sessão no servidor e libera a vaga. Se o anfitrião sair, outro participante assume automaticamente.
-- Banco editável: `questions.json` com 2.000 perguntas em 10 categorias e 150 trajetórias. Respostas aceitam aliases, acentos e pequenas diferenças. Perguntas embaralhadas e sem repetição até esgotar o conjunto selecionado.
+Dificuldade adaptativa opcional: usa acertos/tentativas e passes de humanos após pelo menos 30 registros; antes disso conserva nível editorial. A classificação pode mudar as proporções dentro do filtro; a distribuição original do banco fica intacta. Bots não contam na telemetria; o modo adaptativo também ajusta periodicamente o nível de bots em duelos. Perguntas já vistas por perfis são preteridas quando o baralho é refeito; não é uma garantia absoluta de ausência de repetição entre partidas. O milhão prioriza a progressão de dificuldade.
 
-## Limites do protótipo
-Estado em memória: reiniciar o servidor apaga as salas. Reconexão no mesmo navegador funciona enquanto a vaga estiver reservada (60 segundos no lobby e 120 segundos durante o torneio). Sincronização por polling de 300 ms e arbitragem do buzzer pelo servidor, com possível diferença de latência entre jogadores. Sem cadastro, ranking global, bots, chat, painel de apresentador separado, persistência, controles de moderação. As perguntas ainda não foram auditadas individualmente em fontes externas. Para implantação pública, adicione HTTPS, rate limiting, expiração de salas, autenticação e monitoramento.
+## Moderação, narração e conteúdo
 
-## Saída e desconexão (V5, preservada na V6)
+Chat e reações, lista de salas públicas, expulsão e bloqueio por nome no lobby, denúncia de pergunta, contestação de resposta em duelos humanos (unanimidade dos demais humanos; corrige o ponto se aceita), replay do trecho congelado no buzzer. O botão Sair comunica ao servidor e revoga o token; opcionalmente um bot assume a vaga no torneio original. Aviso de fechamento e tolerância de reconexão preservados. Não há garantia de bloquear uma pessoa que troque de nome. O texto e as respostas permanecem no servidor até o momento de revelar. A narração opcional do navegador lê apenas o texto liberado e é cancelada no buzzer; qualidade, atraso e disponibilidade da voz pt-BR dependem do navegador. Não é narração profissional ou sincronização exata por fonema. PWA com manifesto e service worker; precisa de internet, instalação depende do navegador.
 
-- Sair da sala libera a vaga imediatamente; o anfitrião é transferido automaticamente. Salas vazias são apagadas.
-- Fechar a aba ou perder conexão libera a vaga após 60 segundos no lobby ou 120 segundos durante o torneio, se não houver reconexão.
-- Se um competidor ainda em disputa sair, o torneio retorna ao lobby para reposição da vaga; espectadores eliminados podem sair sem interromper o jogo.
+Banco: 2.170 perguntas (2.150 da V7 + 20 desafios especiais) e 150 carreiras. Novos exemplos de dicas, companheiros em comum, estatísticas, bandeira, uniforme ilustrativo e escalação parcial. As 20 entradas extras são uma amostra, sem distribuição fixa por nível; as 10 categorias originais mantêm suas 200 perguntas e a distribuição 25/25/90/40/20. A categoria início tem 150 perguntas. As carreiras mantêm 19/19/67/30/15. Dados herdados e novos não passaram por auditoria factual integral. Não há ainda banco real de escudos, narrações históricas licenciadas, uniformes históricos completos ou desafio alternado de listas de nomes. Também não há avatares individuais de bots ou serviço externo de autenticação. Bots têm nomes, personalidade, diferenças de reação e precisão; equilíbrio ainda experimental.
 
-## Ritmo e áudio (V6)
+## Testes e limites
 
-- 4 segundos de leitura antes do buzzer, 20 segundos para acionar (configurável), 18 segundos para responder (configurável), 6 segundos para exibir o resultado.
-- Som sintetizado localmente via Web Audio API, com opção de silenciar. O navegador pode exigir um clique ou toque para habilitar áudio.
-- Fase de carreira mantém o bloqueio após erro e a votação por pista.
-- Níveis estimados com critérios de notoriedade e especificidade; 55 perguntas repetitivas de História e Seleções substituídas. As 2.150 entradas não passaram por auditoria factual integral.
-- Testes: contagem e unicidade de perguntas, filtros, seis formatos de torneio e API HTTP com duas sessões. Teste visual em navegador bloqueado pelo ambiente; validar som e interface em aparelhos reais após deploy.
+Testes executados no ambiente: compilação Python, sintaxe JavaScript via Node, progressão lógica dos seis formatos antigos e seis modalidades adicionais (incluindo maratona multi e solo), contestação com correção de placar, ajudas, e HTTP local com duas sessões, criação/entrada/saída, perfil, listagem pública e admin. Não foi realizada validação visual em navegador, narração/PWA em aparelhos reais ou simulação de latência Brasil–Austrália; não foi publicado no Render. A versão é uma prévia ampla para testes, não uma plataforma de competição pronta para escala. Recomendamos manter repositório privado, não compartilhar chaves, usar HTTPS e não usar o ranking para prêmios de valor real. Banco e perfis são pessoais da instância; proteja o disco e faça backups. Sem garantias de disponibilidade/antiabuso de nível de produção.
