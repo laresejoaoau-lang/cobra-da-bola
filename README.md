@@ -1,3 +1,29 @@
+# Cobra da Bola V10.3 — Categorias combinadas + expansão editorial parcial
+
+## O que mudou
+- Seletor com caixas de seleção para combinar quantas categorias quiser, sem Ctrl. O botão Geral utiliza todas as categorias. Contagem atualizada pela API /api/categories, sem expor as respostas. As predefinições salvam as categorias.
+- Servidor valida a seleção, mantém as opções antigas compatíveis e filtra o banco pelo conjunto escolhido, respeitando as dificuldades. O sorteio alterna categorias e estilos quando há opções, preservando a aleatoriedade e evitando repetição até o fim do baralho normal. As regras categoria fixa por dupla e virada usam apenas categorias da sala. O Desafio Diário permanece Geral para manter a competição comum. Maratona de carreiras e Lista Infinita usam seus bancos específicos.
+- Banco com **1.200 perguntas**, sendo 600 originais da V10.2 e 600 adicionadas (436 entradas escritas/reformuladas individualmente, 164 selecionadas do acervo anterior). A expansão é parcial: a meta de 600 perguntas por categoria (7.200) NÃO foi alcançada. Não foram importadas perguntas de partidas aleatórias. O filtro evita datas completas, placares de jogos comuns e repetição textual exata; não garante ausência de duplicação semântica ou erros factuais. As referências são principalmente temáticas, não uma auditoria de cada pergunta.
+- 120 perguntas em Brasileirão, Libertadores, Champions League, Copa do Mundo, Seleções e História. 80 em Futebol europeu, Mercado de transferências, Recordes, Ídolos, Início de carreira e Desafios especiais. Cada categoria respeita 12,5% muito fáceis, 12,5% fáceis, 45% médias, 20% difíceis, 10% impossíveis.
+- 277 carreiras e 23 listas locais preservadas. Se o Render tiver gerado 1.000 carreiras em um build anterior, faça backup do arquivo de dados antes de substituí-lo ou reimporte usando o comando opcional de carreiras da V10.2. A importação de carreiras não foi testada com dados externos nesta atualização.
+
+## Atualizar no Render
+Extraia o ZIP e envie os arquivos à raiz do mesmo repositório. Build Command: `python expand_bank.py --check`. Start Command: `python server.py`. O comando antigo com `--require-full` ainda é compatível (aviso de legado); para exigir explicitamente 600 por categoria use `python expand_bank.py --check --require-600-per-category`, que atualmente FALHA de propósito porque a meta não foi atingida. Não use esse último comando para publicar a versão parcial.
+
+Se houver banco SQLite persistente, faça backup. Os primeiros 600 índices de perguntas da V10.2 são preservados. Entradas administrativas previamente adicionadas a partir do índice 600 são arquivadas pela migração para evitar associação com as novas perguntas. Correções existentes dos primeiros 600 índices são preservadas na atualização da V10.2. O ranking diário do dia da migração é reiniciado. A migração legada da V10.2 continua aplicável a quem atualizar diretamente de versões anteriores.
+
+## Testes
+`python -m unittest test_bank test_v10 test_categories -v` — 20 testes passaram, inclusive 14 anteriores e seis novos para validação, união de categorias, dificuldades, sorteio, Show do Milhão e regras de equipe. JavaScript passou em `node --check`. O seletor, o preset, a largura de celular e a criação de partida contra bots com duas categorias foram testados em Chromium via ponte HTTP para o servidor local. A navegação HTTP direta foi bloqueada pelo ambiente. Não houve teste no Render nem auditoria factual integral. As proporções e a ausência de duplicatas de texto normalizado foram validadas automaticamente.
+
+
+---
+
+## Documentação das versões anteriores (histórico)
+
+# AVISO — V10.2: banco editorial
+
+As instruções de expansão automática de perguntas da V10.1 estão obsoletas. Consulte [README-V10.2.md](README-V10.2.md) para atualização, validação e importação opcional de carreiras.
+
 # Atualização V10.1
 
 Veja `README-V10.1.md` para contagens atuais, importador, fontes, instruções de atualização e limitações. O histórico abaixo descreve a V10 original.

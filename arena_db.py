@@ -10,6 +10,38 @@ def db():
  c=sqlite3.connect(P,timeout=10,factory=ClosingConnection);c.row_factory=sqlite3.Row;return c
 with db() as c:
  c.executescript('''CREATE TABLE IF NOT EXISTS profiles(id TEXT PRIMARY KEY, name TEXT, token TEXT UNIQUE, xp INTEGER DEFAULT 0, elo INTEGER DEFAULT 1000, games INTEGER DEFAULT 0, wins INTEGER DEFAULT 0, best INTEGER DEFAULT 0); CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, profile TEXT, qid TEXT, category TEXT, result TEXT, reaction REAL, created REAL); CREATE INDEX IF NOT EXISTS ev_q ON events(qid); CREATE INDEX IF NOT EXISTS ev_p ON events(profile); CREATE TABLE IF NOT EXISTS reports(id INTEGER PRIMARY KEY, qid TEXT, question TEXT, answer TEXT, reason TEXT, created REAL, status TEXT DEFAULT 'open'); CREATE TABLE IF NOT EXISTS edits(qid TEXT PRIMARY KEY, payload TEXT); CREATE TABLE IF NOT EXISTS daily(day TEXT, profile TEXT, score INTEGER, elapsed REAL, PRIMARY KEY(day,profile)); CREATE TABLE IF NOT EXISTS season_rating(season TEXT, profile TEXT, elo INTEGER DEFAULT 1000, PRIMARY KEY(season,profile)); CREATE TABLE IF NOT EXISTS matches(id INTEGER PRIMARY KEY, profile TEXT, mode TEXT, result TEXT, created REAL);''')
+def migrate_editorial_bank():
+ # IDs in V10 were array offsets. Old quiz offsets must never be applied to replacement questions.
+ bank=json.loads(Path(__file__).with_name('questions.json').read_text(encoding='utf8'))
+ if bank.get('editorial_revision')!='10.2-editorial-1':return
+ with db() as c:
+  c.execute('CREATE TABLE IF NOT EXISTS bank_migrations(revision TEXT PRIMARY KEY)')
+  if c.execute('SELECT 1 FROM bank_migrations WHERE revision=?',(bank['editorial_revision'],)).fetchone():return
+  tables={r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+  for table in ('events','reports','edits','knowledge'):
+   if table not in tables:continue
+   # Imported career indices beyond the packaged base may differ in a rebuilt import.
+   predicate="qid LIKE 'quiz:%' OR (qid LIKE 'career:%' AND CAST(substr(qid,8) AS INTEGER)>=277)"
+   if table=='reports':c.execute("UPDATE reports SET status='archived' WHERE ("+predicate+") AND status='open'")
+   c.execute("UPDATE "+table+" SET qid='legacy10.1:'||qid WHERE "+predicate)
+  c.execute('DELETE FROM daily WHERE day=?',(datetime.datetime.now(datetime.timezone.utc).date().isoformat(),))
+  c.execute('INSERT INTO bank_migrations VALUES(?)',(bank['editorial_revision'],))
+migrate_editorial_bank()
+def migrate_appended_bank():
+ bank=json.loads(Path(__file__).with_name('questions.json').read_text(encoding='utf8'));revision=bank.get('expansion_revision')
+ if revision!='10.3-editorial-append-1':return
+ with db() as c:
+  c.execute('CREATE TABLE IF NOT EXISTS bank_migrations(revision TEXT PRIMARY KEY)')
+  if c.execute('SELECT 1 FROM bank_migrations WHERE revision=?',(revision,)).fetchone():return
+  tables={r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+  predicate="qid LIKE 'quiz:%' AND CAST(substr(qid,6) AS INTEGER)>=600"
+  for table in ('events','reports','edits','knowledge'):
+   if table not in tables:continue
+   if table=='reports':c.execute("UPDATE reports SET status='archived' WHERE ("+predicate+") AND status='open'")
+   c.execute("UPDATE "+table+" SET qid='legacy10.2:'||qid WHERE "+predicate)
+  c.execute('DELETE FROM daily WHERE day=?',(datetime.datetime.now(datetime.timezone.utc).date().isoformat(),))
+  c.execute('INSERT INTO bank_migrations VALUES(?)',(revision,))
+migrate_appended_bank()
 def digest(s):return hashlib.sha256(s.encode()).hexdigest()
 def profile(token):
  if not isinstance(token,str) or len(token)>150:return None

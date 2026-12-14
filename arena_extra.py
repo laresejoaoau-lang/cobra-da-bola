@@ -39,10 +39,10 @@ def reset_lobby(r,notice=''):
  OLD['reset_lobby'](r,notice);r.update(finished_record=False,aid={'skip':3,'letters':1,'students':1,'choices':1},aid_text='',replay=None,contest=None,round_record=None,arc=None)
 def available(r,kind):
  if not r.get('adaptive'):return OLD['available'](r,kind)
- lvl=r['difficulty'] if kind=='quiz' else r['career_difficulty'];mapping=db.difficulty_map();return [i for i,q in enumerate(G['BANK'][kind]) if (kind!='quiz' or r['category']=='geral' or q['category']==r['category']) and (lvl=='mista' or mapping.get(qid(kind,i),q['difficulty'])==lvl)] or OLD['available'](r,kind)
+ lvl=r['difficulty'] if kind=='quiz' else r['career_difficulty'];mapping=db.difficulty_map();return [i for i,q in enumerate(G['BANK'][kind]) if (kind!='quiz' or G['category_matches'](r,q)) and (lvl=='mista' or mapping.get(qid(kind,i),q['difficulty'])==lvl)] or OLD['available'](r,kind)
 def pick(r,kind):
  if not r['decks'][kind]:
-  candidates=available(r,kind);history=set().union(*(db.seen(v.get('profile')) for v in r['players'].values() if not v.get('bot')));fresh=[i for i in candidates if qid(kind,i) not in history];old=[i for i in candidates if i not in fresh];random.shuffle(fresh);random.shuffle(old);r['decks'][kind]=old+fresh
+  candidates=available(r,kind);history=set().union(*(db.seen(v.get('profile')) for v in r['players'].values() if not v.get('bot')));fresh=[i for i in candidates if qid(kind,i) not in history];old=[i for i in candidates if i not in fresh];r['decks'][kind]=(G['mixed_deck'](old)+G['mixed_deck'](fresh)) if kind=='quiz' else random.sample(old,len(old))+random.sample(fresh,len(fresh))
  result=OLD['pick'](r,kind);r['qid']=qid(kind,r['last'][kind]);q=G['BANK'][kind][r['last'][kind]]
  if r.get('adaptive'):r['question_meta']['difficulty']=db.difficulty(r['qid'],q['difficulty'])
  return result
@@ -181,7 +181,7 @@ def arc_end(r,p=None):
 def arc_submit(r,p,answer=None):
  a=r['arc'];game=r['game']
  if r['status']!='buzz' or p not in r['active'] or p in a['submitted']:raise ValueError('Você já respondeu ou não está nesta rodada.')
- hit=G['correct'](str(answer),r['question'][1:]) if answer is not None else False;a['submitted'][p]='correct' if hit else 'pass' if answer is None else 'wrong'
+ hit=G['correct_for_round'](r,str(answer)) if answer is not None else False;a['submitted'][p]='correct' if hit else 'pass' if answer is None else 'wrong'
  if not r['players'][p].get('bot'):db.event(pid(r,p),r['qid'],r['question_meta'].get('category') or 'career',a['submitted'][p],G['now']()-(r['deadline']-r['buzz_seconds']))
  if hit:a['scores'][p]+=1
  elif game=='survival':a['lives'][p]-=1

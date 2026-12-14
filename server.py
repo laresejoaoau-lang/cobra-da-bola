@@ -17,9 +17,75 @@ def norm(s): return ' '.join(re.sub(r'[^a-z0-9 ]',' ',unicodedata.normalize('NFK
 def correct(s,answers):
  a=norm(s)
  return bool(a) and any(a==norm(b) or (not any(ch.isdigit() for ch in a+norm(b)) and len(a)>=5 and len(norm(b))>=5 and abs(len(a)-len(norm(b)))<=2 and SequenceMatcher(None,a,norm(b)).ratio()>=.88) for b in answers)
+# Career answers may use the family name without requiring the given name.
+# Keep this rule out of ordinary quiz answers (clubs, countries, numbers, etc.).
+_CAREER_TRANSLIT=str.maketrans({'ł':'l','ø':'o','đ':'d','ß':'ss','æ':'ae','œ':'oe','ı':'i','ð':'d','þ':'th'})
+def career_norm(value):
+ return norm(str(value).lower().translate(_CAREER_TRANSLIT))
+
+def career_surnames(full_name):
+ parts=str(full_name).strip().split()
+ if len(parts)<2:return set()
+ whole=career_norm(full_name)
+ # These players use the East Asian family-name-first convention.
+ eastern={'park ji sung','son heung min','cha du ri','cha bum kun','ki sung yueng','lee chung yong'}
+ if whole in eastern:return {career_norm(parts[0])}
+ # Preserve compound surnames rather than matching an arbitrary word in a name.
+ end=career_norm(parts[-1]);start=len(parts)-1
+ if end in {'junior','jr','filho','neto','sobrinho','gaucho','fenomeno','imperador','ii','iii'}:return set()
+ particles={'de','da','do','das','dos','del','della','di','du','des','van','von','den','der','ter','ten','la','le','al','el','mac','mc','st','san','santa'}
+ while start>1 and career_norm(parts[start-1]) in particles:start-=1
+ if whole=='nelson haedo valdez':start=1
+ surname=career_norm(' '.join(parts[start:]))
+ return {surname} if len(surname.replace(' ',''))>=2 else set()
+
+def correct_for_round(r,answer):
+ answers=r['question'][1:]
+ # A career question always has a list of club clues, including reverse/training.
+ if not isinstance(r['question'][0],list):return correct(answer,answers)
+ guess=career_norm(answer)
+ if not guess:return False
+ known={career_norm(x) for x in answers}
+ if guess in known or guess in career_surnames(answers[0]):return True
+ # Preserve old aliases and typo tolerance, but never accept another explicitly
+ # named footballer just because their complete name resembles the target.
+ if any(guess==career_norm(item['answers'][0]) for item in BANK['career'] if item['answers'] and career_norm(item['answers'][0]) not in known):return False
+ return correct(answer,answers)
+
 def name(r,p): return (r['players'].get(p) or r['former_players'][p])['name']
+def parse_categories(d):
+ raw=d.get('categories', [d.get('category','geral')])
+ if not isinstance(raw,list) or not raw or any(not isinstance(x,str) or x not in CATEGORIES for x in raw):raise ValueError('Selecione uma ou mais categorias válidas.')
+ if 'geral' in raw:return 'geral',list(BANK['categories'])
+ selected=list(dict.fromkeys(raw))
+ if len(selected)==len(BANK['categories']):return 'geral',list(BANK['categories'])
+ return (selected[0] if len(selected)==1 else 'mixed'),selected
+
+def category_scope(r):
+ # Temporary category overrides (duel slots/comeback) deliberately take precedence.
+ cat=r['category']
+ return list(BANK['categories']) if cat=='geral' else r['categories'] if cat=='mixed' else [cat]
+
+def category_matches(r,q):return q['category'] in category_scope(r)
+
+def category_label(r):
+ return 'Geral' if r['category']=='geral' else ' + '.join(CATEGORIES[x] for x in category_scope(r))
+
 def available(r,kind):
- return [i for i,item in enumerate(BANK[kind]) if (kind!='quiz' or r['category']=='geral' or item['category']==r['category']) and ((r['difficulty'] if kind=='quiz' else r['career_difficulty'])=='mista' or item['difficulty']==(r['difficulty'] if kind=='quiz' else r['career_difficulty']))]
+ return [i for i,item in enumerate(BANK[kind]) if (kind!='quiz' or category_matches(r,item)) and ((r['difficulty'] if kind=='quiz' else r['career_difficulty'])=='mista' or item['difficulty']==(r['difficulty'] if kind=='quiz' else r['career_difficulty']))]
+def mixed_deck(indices):
+ # Randomized category/style buckets. Exhaust every index once, without favoring a single theme in short games.
+ buckets={}
+ for i in indices:
+  q=BANK['quiz'][i];buckets.setdefault((q['category'],q.get('style','outros')),[]).append(i)
+ for bucket in buckets.values():random.shuffle(bucket)
+ result=[];previous_cat=None;previous_style=None
+ while buckets:
+  keys=list(buckets);alternatives=[k for k in keys if k[0]!=previous_cat and k[1]!=previous_style] or [k for k in keys if k[0]!=previous_cat] or [k for k in keys if k[1]!=previous_style] or keys
+  categories=list(dict.fromkeys(k[0] for k in alternatives));cat=random.choice(categories);key=random.choice([k for k in alternatives if k[0]==cat]);result.append(buckets[key].pop());previous_cat,previous_style=key
+  if not buckets[key]:del buckets[key]
+ return list(reversed(result))
+
 def pick(r,kind):
  if not r['decks'][kind]:
   r['decks'][kind]=available(r,kind);random.shuffle(r['decks'][kind])
@@ -30,7 +96,7 @@ def pick(r,kind):
 def solo_pick(r):
  level=r['difficulty']
  if level=='mista':level=['muito_facil']*3+['facil']*3+['media']*5+['dificil']*3+['impossivel'];level=level[r['solo_correct']]
- candidates=[i for i,q in enumerate(BANK['quiz']) if (r['category']=='geral' or q['category']==r['category']) and q['difficulty']==level and i not in r['solo_seen']]
+ candidates=[i for i,q in enumerate(BANK['quiz']) if category_matches(r,q) and q['difficulty']==level and i not in r['solo_seen']]
  if not candidates: candidates=[i for i in available(r,'quiz') if i not in r['solo_seen']]
  if not candidates:raise ValueError('Banco de perguntas insuficiente para o desafio.')
  i=random.choice(candidates);r['solo_seen'].append(i);q=BANK['quiz'][i];r['question_meta']={'difficulty':q['difficulty'],'category':q['category'],'display':q.get('display',q['answers'][0])};return [q['question'],*q['answers']]
@@ -161,17 +227,17 @@ def public_question(r):
  return ' '.join(r['question'][0].split()[:visible_words(r)])
 
 def public(r,p):
- return {k:r[k] for k in ['code','size','individual','capacity','phase','status','teams','team_score','active','tried','holder','deadline','notice','reveal','round','qualified','winners','bracket','semi_index','finalists','duel_score','champion','target','host','buzz_seconds','answer_seconds','career_visible','career_step','passed','category','difficulty','career_difficulty','result_kind']} | {'players':{k:{'name':v['name'],'left':False,'bot':v.get('bot',False),'disconnected':bool(v.get('disconnect_at'))} for k,v in r['players'].items()} | {k:{'name':v['name'],'left':True} for k,v in r['former_players'].items()},'you':p,'question':public_question(r),'word_count':visible_words(r),'mode':r['mode'],'bot_level':r['bot_level'],'solo_correct':r['solo_correct'],'solo_prize':r['solo_prize'],'solo_end':r['solo_end'],'solo_next':PRIZES[min(15,r['solo_correct']+1)],'prizes':PRIZES,'server_time':now(),'read_seconds':READ_SECONDS,'reveal_seconds':REVEAL_SECONDS,'category_label':CATEGORIES[r['category']],'difficulty_label':LEVELS[r['difficulty']],'career_difficulty_label':LEVELS[r['career_difficulty']],'question_difficulty':r['question_meta']['difficulty'] if r['question'] and r['phase'] not in ('lobby','done') else None,'question_category':CATEGORIES.get(r['question_meta']['category']) if r['question'] and r['phase'] not in ('lobby','done') else None}
+ return {k:r[k] for k in ['code','size','individual','capacity','phase','status','teams','team_score','active','tried','holder','deadline','notice','reveal','round','qualified','winners','bracket','semi_index','finalists','duel_score','champion','target','host','buzz_seconds','answer_seconds','career_visible','career_step','passed','category','difficulty','career_difficulty','result_kind']} | {'players':{k:{'name':v['name'],'left':False,'bot':v.get('bot',False),'disconnected':bool(v.get('disconnect_at'))} for k,v in r['players'].items()} | {k:{'name':v['name'],'left':True} for k,v in r['former_players'].items()},'you':p,'question':public_question(r),'word_count':visible_words(r),'mode':r['mode'],'bot_level':r['bot_level'],'solo_correct':r['solo_correct'],'solo_prize':r['solo_prize'],'solo_end':r['solo_end'],'solo_next':PRIZES[min(15,r['solo_correct']+1)],'prizes':PRIZES,'server_time':now(),'read_seconds':READ_SECONDS,'reveal_seconds':REVEAL_SECONDS,'category_label':category_label(r),'categories':list(r['categories']),'difficulty_label':LEVELS[r['difficulty']],'career_difficulty_label':LEVELS[r['career_difficulty']],'question_difficulty':r['question_meta']['difficulty'] if r['question'] and r['phase'] not in ('lobby','done') else None,'question_category':CATEGORIES.get(r['question_meta']['category']) if r['question'] and r['phase'] not in ('lobby','done') else None}
 def create(d):
  mode=d.get('mode','multi');bot_level=d.get('bot_level','media');
  if mode not in ('multi','solo','bots') or bot_level not in BOT_LEVELS:raise ValueError('Modo inválido.')
  size=2 if mode=='solo' else int(d.get('size',3));individual=mode=='solo' or d.get('individual',False) is True;target=int(d.get('target',10));buzz=int(d.get('buzz_seconds',20));ans=int(d.get('answer_seconds',18))
  if size not in ((2,3) if individual else (2,3,4,5)) or not 1<=target<=30 or not 5<=buzz<=120 or not 5<=ans<=60:raise ValueError('Configuração inválida.')
- category=d.get('category','geral');difficulty=d.get('difficulty','mista');career_difficulty=d.get('career_difficulty','mista')
- if category not in CATEGORIES or difficulty not in LEVELS or career_difficulty not in LEVELS:raise ValueError('Categoria ou dificuldade inválida.')
+ category,categories=parse_categories(d if d.get('game')!='daily' else {'category':'geral'});difficulty=d.get('difficulty','mista');career_difficulty=d.get('career_difficulty','mista')
+ if difficulty not in LEVELS or career_difficulty not in LEVELS:raise ValueError('Categoria ou dificuldade inválida.')
  code=''.join(random.choices('ABCDEFGHJKLMNPQRSTUVWXYZ23456789',k=5))
  while code in ROOMS:code=''.join(random.choices('ABCDEFGHJKLMNPQRSTUVWXYZ23456789',k=5))
- r=dict(code=code,category=category,difficulty=difficulty,career_difficulty=career_difficulty,question_meta={},size=size,individual=individual,capacity=1 if mode=='solo' else size if individual else 2*size,mode=mode,bot_level=bot_level,bot_plan=None,word_start=0,frozen_words=0,solo_correct=0,solo_prize=0,solo_end='',solo_seen=[],target=target,buzz_seconds=buzz,answer_seconds=ans,phase='lobby',status='lobby',players={},former_players={},teams=[[],[]],team_score=[0,0],active=[],tried=[],holder=None,deadline=0,notice='',reveal=None,round=0,qualified=[],winners=[],bracket=[],semi_index=0,finalists=[],duel_score={},champion=None,host=None,question=None,team_turn=0,decks={'quiz':[],'career':[]},last={'quiz':None,'career':None},pending=None,career_visible=0,career_step=0,passed=[],result_kind=None);ROOMS[code]=r;return r
+ r=dict(code=code,category=category,categories=categories,difficulty=difficulty,career_difficulty=career_difficulty,question_meta={},size=size,individual=individual,capacity=1 if mode=='solo' else size if individual else 2*size,mode=mode,bot_level=bot_level,bot_plan=None,word_start=0,frozen_words=0,solo_correct=0,solo_prize=0,solo_end='',solo_seen=[],target=target,buzz_seconds=buzz,answer_seconds=ans,phase='lobby',status='lobby',players={},former_players={},teams=[[],[]],team_score=[0,0],active=[],tried=[],holder=None,deadline=0,notice='',reveal=None,round=0,qualified=[],winners=[],bracket=[],semi_index=0,finalists=[],duel_score={},champion=None,host=None,question=None,team_turn=0,decks={'quiz':[],'career':[]},last={'quiz':None,'career':None},pending=None,career_visible=0,career_step=0,passed=[],result_kind=None);ROOMS[code]=r;return r
 def join(r,d):
  if r['phase']!='lobby':raise ValueError('Partida já começou.')
  n=str(d.get('name','')).strip()[:25]
@@ -312,6 +378,11 @@ class Handler(BaseHTTPRequestHandler):
    path=ROOT/u.path[1:];data=path.read_bytes();self.send_response(200);self.send_header('Content-Type',{'/manifest.webmanifest':'application/manifest+json','/sw.js':'application/javascript','/icon.svg':'image/svg+xml','/icon-192.png':'image/png','/icon-512.png':'image/png'}[u.path]);self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data);return
   if u.path=='/':
    data=(ROOT/'index.html').read_bytes();self.send_response(200);self.send_header('Content-Type','text/html; charset=utf-8');self.send_header('Cache-Control','no-cache');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data);return
+  if u.path=='/api/categories':
+   with LOCK:
+    counts={k:0 for k in BANK['categories']}
+    for item in BANK['quiz']:counts[item['category']]+=1
+    self.send_json({'categories':BANK['categories'],'counts':counts});return
   if u.path=='/api/state':
    q=parse_qs(u.query);code=q.get('code',[''])[0];p=q.get('token',[''])[0]
    with LOCK:
@@ -369,7 +440,7 @@ class Handler(BaseHTTPRequestHandler):
      a=str(d.get('answer','')).strip()[:150]
      if not a:raise ValueError('Digite uma resposta.')
      r['last_guess']=a
-     if correct(a,r['question'][1:]):award(r,p)
+     if correct_for_round(r,a):award(r,p)
      else:fail(r,name(r,p)+' errou.')
     elif act=='pass':
      if r['phase']=='solo':raise ValueError('O desafio do milhão não permite pular perguntas.')

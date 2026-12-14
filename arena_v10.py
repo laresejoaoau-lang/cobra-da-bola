@@ -79,8 +79,8 @@ def pick(r,kind):
   slot=(r['team_turn']-1)%r['size']
   if r.get('next_category'):
    r['category']=r.pop('next_category');r['next_category']=None;special=True
-  elif r['rules']['category_duel'] and oldcat=='geral':
-   r['category']=r['slot_category'].setdefault(slot,random.choice(list(G['BANK']['categories'])));special=True
+  elif r['rules']['category_duel'] and len(G['category_scope'](r))>1:
+   r['category']=r['slot_category'].setdefault(slot,random.choice(G['category_scope'](r)));special=True
   if r['rules']['progressive'] and oldlevel=='mista':
    ratio=max(r['team_score'])/r['target'];band=0 if ratio<.3 else 1 if ratio<.6 else 2 if ratio<.9 else 3
    r['difficulty']=random.choices(LEVELS,WEIGHTS[band])[0];special=True
@@ -93,14 +93,14 @@ def pick(r,kind):
     else:
      row=c.execute("SELECT category FROM events WHERE profile=? AND result IN ('correct','wrong') GROUP BY category ORDER BY avg(result='correct'), count(*) DESC LIMIT 1",(profile,)).fetchone()
      if row:candidates=[i for i,q in enumerate(G['BANK']['quiz']) if q['category']==row[0]]
-   candidates=[i for i in candidates if i not in r['training_used']]
-   if candidates:r['decks'][kind]=candidates;random.shuffle(r['decks'][kind])
+   candidates=[i for i in candidates if i not in r['training_used'] and G['category_matches'](r,G['BANK']['quiz'][i])]
+   if candidates:r['decks'][kind]=G['mixed_deck'](candidates) if kind=='quiz' else random.sample(candidates,len(candidates))
  if special:
   r['rule_seen']=r.get('rule_seen',set());candidates=[i for i in ex.available(r,kind) if i not in r['rule_seen']]
   if not candidates:
    r['difficulty']=oldlevel;candidates=[i for i in ex.available(r,kind) if i not in r['rule_seen']]
   if not candidates:r['rule_seen'].clear();candidates=ex.available(r,kind)
-  r['decks'][kind]=candidates;random.shuffle(r['decks'][kind])
+  r['decks'][kind]=G['mixed_deck'](candidates) if kind=='quiz' else random.sample(candidates,len(candidates))
  if not r['decks'][kind] and not ex.available(r,kind):
   if kind=='quiz':r['difficulty']='mista'
   else:r['career_difficulty']='mista'
@@ -282,7 +282,7 @@ def action(r,p,d):
   return True
  if a=='team' and r['phase']=='lobby':r['lineups']=[None,None];r['ready_players']=[];return False
  if a=='category_next':
-  if p!=r.get('category_offer') or r['phase']!='team' or r['status'] not in ('ready','buzz') or d.get('category') not in G['BANK']['categories']:raise ValueError('Escolha indisponível.')
+  if p!=r.get('category_offer') or r['phase']!='team' or r['status'] not in ('ready','buzz') or d.get('category') not in G['category_scope'](r):raise ValueError('Escolha indisponível.')
   r['next_category']=d['category'];r['category_offer']=None;return True
  if a=='contest' and r['rules']['captain_challenge'] and r['phase']=='team':
   c=r.get('contest');t=next((i for i,x in enumerate(r['teams']) if c and c['player'] in x),None)
@@ -325,7 +325,7 @@ def arc_submit(r,p,answer=None):
    a['scores'][p]+=1;st['points']+=1;r['status']='reveal';r['deadline']=G['now']()+r['reveal_seconds'];r['reveal']='Lista completa! '+ ' | '.join(x[0] for x in pool);return
   r['active']=[opponent];r['deadline']=G['now']()+r['answer_seconds'];a['list_bot_due']=G['now']()+random.uniform(2,6);return
  if r['status']!='buzz' or p not in r['active'] or p in r['arc']['submitted']:raise ValueError('Rodada indisponível.')
- st=stat(r,p);hit=answer is not None and G['correct'](str(answer),r['question'][1:]);st['correct' if hit else 'passes' if answer is None else 'wrong']+=1
+ st=stat(r,p);hit=answer is not None and G['correct_for_round'](r,str(answer));st['correct' if hit else 'passes' if answer is None else 'wrong']+=1
  if hit:st['points']+=1;st['streak']+=1;st['best']=max(st['best'],st['streak']);st['hard']+=int(r['question_meta']['difficulty'] in ('dificil','impossivel'))
  else:st['streak']=0
  return X['arc_submit'](r,p,answer)
