@@ -10,6 +10,21 @@ def db():
  c=sqlite3.connect(P,timeout=10,factory=ClosingConnection);c.row_factory=sqlite3.Row;return c
 with db() as c:
  c.executescript('''CREATE TABLE IF NOT EXISTS profiles(id TEXT PRIMARY KEY, name TEXT, token TEXT UNIQUE, xp INTEGER DEFAULT 0, elo INTEGER DEFAULT 1000, games INTEGER DEFAULT 0, wins INTEGER DEFAULT 0, best INTEGER DEFAULT 0); CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, profile TEXT, qid TEXT, category TEXT, result TEXT, reaction REAL, created REAL); CREATE INDEX IF NOT EXISTS ev_q ON events(qid); CREATE INDEX IF NOT EXISTS ev_p ON events(profile); CREATE TABLE IF NOT EXISTS reports(id INTEGER PRIMARY KEY, qid TEXT, question TEXT, answer TEXT, reason TEXT, created REAL, status TEXT DEFAULT 'open'); CREATE TABLE IF NOT EXISTS edits(qid TEXT PRIMARY KEY, payload TEXT); CREATE TABLE IF NOT EXISTS daily(day TEXT, profile TEXT, score INTEGER, elapsed REAL, PRIMARY KEY(day,profile)); CREATE TABLE IF NOT EXISTS season_rating(season TEXT, profile TEXT, elo INTEGER DEFAULT 1000, PRIMARY KEY(season,profile)); CREATE TABLE IF NOT EXISTS matches(id INTEGER PRIMARY KEY, profile TEXT, mode TEXT, result TEXT, created REAL);''')
+with db() as c:
+ c.execute("CREATE TABLE IF NOT EXISTS rivalries(id INTEGER PRIMARY KEY, a TEXT NOT NULL, b TEXT NOT NULL, winner TEXT NOT NULL, created REAL NOT NULL)")
+ c.execute("CREATE INDEX IF NOT EXISTS rivalry_a ON rivalries(a)")
+ c.execute("CREATE INDEX IF NOT EXISTS rivalry_b ON rivalries(b)")
+def rivalry_record(a,b,winner):
+ if not a or not b or a==b or winner not in (a,b):return
+ a,b=sorted((a,b))
+ with db() as c:c.execute('INSERT INTO rivalries(a,b,winner,created) VALUES(?,?,?,?)',(a,b,winner,time.time()))
+def mission_stats(c,p):
+ now=datetime.datetime.now(datetime.timezone.utc);day=now.replace(hour=0,minute=0,second=0,microsecond=0);week=day-datetime.timedelta(days=day.weekday())
+ def answers(start):return c.execute("SELECT count(*) FROM events WHERE profile=? AND result='correct' AND created>=?",(p,start.timestamp())).fetchone()[0]
+ def games(start,win=False):return c.execute("SELECT count(*) FROM matches WHERE profile=? AND created>=?"+(" AND result='Vitória'" if win else ''),(p,start.timestamp())).fetchone()[0]
+ return [dict(title='Diária: 10 acertos',value=answers(day),target=10),dict(title='Diária: 2 partidas',value=games(day),target=2),dict(title='Semanal: 50 acertos',value=answers(week),target=50),dict(title='Semanal: 5 vitórias',value=games(week,True),target=5)]
+def rivalries(c,p):
+ return [dict(x) for x in c.execute("""SELECT profiles.name, sum(r.winner=?) wins, sum(r.winner!=?) losses FROM rivalries r JOIN profiles ON profiles.id=CASE WHEN r.a=? THEN r.b ELSE r.a END WHERE r.a=? OR r.b=? GROUP BY profiles.id ORDER BY count(*) DESC LIMIT 20""",(p,p,p,p,p))]
 def migrate_editorial_bank():
  # IDs in V10 were array offsets. Old quiz offsets must never be applied to replacement questions.
  bank=json.loads(Path(__file__).with_name('questions.json').read_text(encoding='utf8'))
@@ -62,6 +77,7 @@ def stats(p):
   for result in seq:
    combo=combo+1 if result=='correct' else 0;best=max(best,combo)
   d['combo']=best;d['accuracy']=round(100*seq.count('correct')/max(1,seq.count('correct')+seq.count('wrong')),1);d['achievements']=[label for cond,label in [(d['wins']>=1,'Primeira vitória'),(best>=5,'Cinco seguidas'),(d['xp']>=1000,'Especialista'),(d['best']>=1000000,'Milionário'),(d['wins']>=25,'Colecionador de troféus')] if cond]
+  d['missions']=mission_stats(c,p);d['rivalries']=rivalries(c,p)
   d['reaction']=c.execute("SELECT avg(reaction) FROM events WHERE profile=? AND reaction>=0",(p,)).fetchone()[0];d['level']=1+d['xp']//200
   return d
 

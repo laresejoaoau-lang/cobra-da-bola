@@ -237,7 +237,7 @@ def bot_tick(r):
   plan['actions'].append((t+random.uniform(1.0,2.5)/speed,p,'consider'));plan['actions'].sort()
 
 def public(r,p):
- s=OLD['public'](r,p);caps=captains(r);s.update(version='10.0',rules=r['rules'],captains=caps,ready_players=r['ready_players'],lineup_confirmed=[x is not None for x in r['lineups']],my_lineup=next((r['lineups'][i] for i,t in enumerate(r['teams']) if p in t),None) if r['phase']=='lobby' else None,team_names=r['team_names'],team_colors=r['team_colors'],point_value=r['point_value'],retry_count=r['retry_count'],duel_turns=r['duel_turns'],category_offer=r['category_offer'],captain_used=r['captain_used'],training_type=r['training_type'])
+ s=OLD['public'](r,p);caps=captains(r);s.update(version='11.0',live_summary=r.get('summary',{}),rules=r['rules'],captains=caps,ready_players=r['ready_players'],lineup_confirmed=[x is not None for x in r['lineups']],my_lineup=next((r['lineups'][i] for i,t in enumerate(r['teams']) if p in t),None) if r['phase']=='lobby' else None,team_names=r['team_names'],team_colors=r['team_colors'],point_value=r['point_value'],retry_count=r['retry_count'],duel_turns=r['duel_turns'],category_offer=r['category_offer'],captain_used=r['captain_used'],training_type=r['training_type'])
  if r['phase']=='done':s.update(match_summary=r['summary'],pass_total=r['pass_total'],duration_seconds=max(0,int((r.get('finished_at') or G['now']())-r['started_at'])),team_final_score=r['team_final_score'])
  if r['game']=='training' and r['phase']=='arcade' and r['training_type'] in ('reaction','anticipation') and r['status'] in ('buzz','answer'):
   n=r.get('training_frozen',0) if r['status']=='answer' else max(1,1+int((G['now']()-r['training_word_start'])/r['word_seconds']))

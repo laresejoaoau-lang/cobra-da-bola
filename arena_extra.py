@@ -96,6 +96,8 @@ def finish(r):
  if r.get('finished_record'):return
  r['finished_record']=True;champ=r.get('champion');players=[p for p,v in r['players'].items() if not v.get('bot')];ranked=r.get('ranked') and len(players)==2 and all(pid(r,p) for p in players)
  ratings={p:db.stats(pid(r,p))['elo'] for p in players} if ranked else {}
+ if r['mode']=='multi' and r['game']=='classic' and r['individual'] and r['size']==2 and len(players)==2 and champ in players:
+  db.rivalry_record(pid(r,players[0]),pid(r,players[1]),pid(r,champ))
  for p in players:
   win=p==champ and (r['mode']!='solo' or (r['solo_correct']==15 if r['game']=='classic' else r['arc']['scores'][p]>=10 if r['game']=='daily' else r['arc']['scores'][p]>=r['target']))
   delta=0

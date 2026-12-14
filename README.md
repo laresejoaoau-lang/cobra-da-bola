@@ -1,3 +1,7 @@
+# Atualização V11 — Game Show Edition
+
+Consulte [README-V11.md](README-V11.md) para novidades, implantação, testes e limitações.
+
 # Cobra da Bola V10.3 — Categorias combinadas + expansão editorial parcial
 
 ## O que mudou
